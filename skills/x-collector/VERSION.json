@@ -1,8 +1,8 @@
 {
-  "version": "1.0.4",
-  "skill": "1.0.4",
+  "version": "1.0.5",
+  "skill": "1.0.5",
   "scrapers_api": "68990",
-  "extension_recommended": "1.8.0",
+  "extension_recommended": "1.14.3",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.0.4: Agent 目录 options 带语义说明；新增「下载推文视频/图片 → /x-tweet-detail + export_video/export_images/export_cover=1」的意图映射与落点说明。"
+  "changelog": "v1.0.5: x_tweet_detail 按粘贴的链接锁定推文 ID 与下载目标；推文不可用时返回 0 行而不是同页其它推文；发布时间改取页面 publish time。"
 }

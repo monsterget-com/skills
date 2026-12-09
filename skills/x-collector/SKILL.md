@@ -180,6 +180,10 @@ The CSV still contains the tweet data; the media file is saved by the extension
 to the browser's default Downloads folder. Tell the user to check Downloads —
 do not claim the file was delivered through chat.
 
+The download target is always the link you passed. If X cannot show that tweet
+(deleted, protected, or wrong ID), the task returns **0 rows** instead of
+substituting another tweet on the page — so check `rowCount` before saying it worked.
+
 **Count semantics**
 
 - Most types: `count` = number of rows to collect.
