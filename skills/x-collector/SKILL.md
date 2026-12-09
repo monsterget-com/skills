@@ -180,6 +180,10 @@ The CSV still contains the tweet data; the media file is saved by the extension
 to the browser's default Downloads folder. Tell the user to check Downloads —
 do not claim the file was delivered through chat.
 
+With `export_video=1` the row also carries `videoUrl` (highest-bitrate mp4),
+`videoCover` and `mediaType=video`, so you can quote the direct link in chat.
+A tweet without video keeps the normal columns and has no `videoUrl` field.
+
 The download target is always the link you passed. If X cannot show that tweet
 (deleted, protected, or wrong ID), the task returns **0 rows** instead of
 substituting another tweet on the page — so check `rowCount` before saying it worked.

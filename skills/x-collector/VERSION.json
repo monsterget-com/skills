@@ -1,8 +1,8 @@
 {
-  "version": "1.0.5",
-  "skill": "1.0.5",
+  "version": "1.0.6",
+  "skill": "1.0.6",
   "scrapers_api": "68990",
-  "extension_recommended": "1.14.3",
+  "extension_recommended": "1.14.4",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.0.5: x_tweet_detail 按粘贴的链接锁定推文 ID 与下载目标；推文不可用时返回 0 行而不是同页其它推文；发布时间改取页面 publish time。"
+  "changelog": "v1.0.6: export_video=1 时 CSV 行里带 videoUrl / videoCover / mediaType，AI 可直接给直链，文件仍落下载目录；无视频推文不产生这些列。"
 }
