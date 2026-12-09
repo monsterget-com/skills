@@ -161,6 +161,25 @@ entries. Each X entry carries `type`, `page`, `input`, `count`, `options`, `usag
 | Comments of a tweet | `/x-tweet-comments` | `value` / `values` | tweet URL or ID | `comment_sort=relevance\|recent\|likes`, `include_spam=0\|1` |
 | Home feed | `/x-home-timeline` | `-` | empty | `feed=for_you\|following` |
 
+**Downloading media (user asks to save a video/images)**
+
+`x_tweet_detail` can save the original files to the user's own browser Downloads
+folder. Set these only when the user explicitly asks to download media:
+
+| User says | Add |
+|---|---|
+| "下载这条推文的视频 / save this video" | `export_video=1` |
+| "下载图片 / save the images" | `export_images=1` |
+| "下载封面" | `export_cover=1` |
+
+```bash
+bash "$SCRIPTS/run-scrape.sh" /x-tweet-detail value "https://x.com/user/status/123" 1 export_video=1
+```
+
+The CSV still contains the tweet data; the media file is saved by the extension
+to the browser's default Downloads folder. Tell the user to check Downloads —
+do not claim the file was delivered through chat.
+
 **Count semantics**
 
 - Most types: `count` = number of rows to collect.

@@ -391,6 +391,26 @@ bash "$SCRIPTS/run-scrape.sh" /tiktok-comments value "https://www.tiktok.com/@us
 bash "$SCRIPTS/run-scrape.sh" /tiktok-video-detail values "url1,url2" 20 export_video=0
 ```
 
+#### 用户要“下载视频 / 封面 / 音频”时
+
+`tiktok_video_detail` 支持把原始文件下载到**用户自己的浏览器下载目录**（不是 CSV，也不是 AI 的服务器）：
+
+| 用户说 | pagePath | param | 额外参数 |
+|---|---|---|---|
+| 下载这个视频 / 保存 mp4 / 要视频文件 | `/tiktok-video-detail` | `values`（批量逗号分隔）或 `value` | `export_video=1` |
+| 下载封面 | 同上 | 同上 | `export_cover=1` |
+| 下载音频 | 同上 | 同上 | `export_audio=1` |
+
+```bash
+bash "$SCRIPTS/run-scrape.sh" /tiktok-video-detail values "https://www.tiktok.com/@user/video/123" 1 export_video=1
+```
+
+- 默认 `0`：只抓详情，不下载文件；
+- mp4 保存在浏览器默认下载目录，文件名 `{作者昵称}_{描述前30字}.mp4`；
+- 单次最多 50 个视频；批量下载时浏览器可能提示“允许下载多个文件”；
+- 目录接口的 `options.export_video.description` 也会说明这个行为，可据此向用户确认；
+- 下载完成后告诉用户去下载目录查看，**不要声称文件已经通过聊天交付**；CSV 里另有 `videoDirectUrl`（带签名、会过期）。
+
 The script handles, in order:
 1. Read the saved browser preference (the user chose during installation)
 2. Generate a taskId
