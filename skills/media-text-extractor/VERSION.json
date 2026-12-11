@@ -1,0 +1,12 @@
+{
+  "name": "monsterget-media-text-extractor",
+  "version": "0.3.0",
+  "output_schema": "media-text/1",
+  "requires_python": ">=3.10",
+  "optional_runtime": [
+    "ffmpeg (videos/audio)",
+    "rapidocr + onnxruntime (images, on-screen text)",
+    "faster-whisper (speech, timestamps)",
+    "funasr (Chinese/Cantonese speech)"
+  ]
+}

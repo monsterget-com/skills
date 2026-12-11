@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "skill": "1.0.0",
+  "brief_schema": "1.0",
+  "requires_python": ">=3.10",
+  "requires": ["tiktok-trend-decoder>=1.0.0"],
+  "changelog": "v1.0.0: thin adapter — reads strategy-brief.json via tiktok-trend-decoder/scripts/slice.py, writes 2-3 hook candidates, no Apify/Publora."
+}

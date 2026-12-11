@@ -8,18 +8,21 @@ Checks:
 - body is non-empty
 - business skills declare metadata.monsterget.category
 - collector skills still exist (so business skills do not silently break)
+- skills/index.json lists exactly the skills that are on disk (install manifest)
 
 Usage:
   python scripts/validate-skills.py
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
+INDEX = SKILLS_DIR / "index.json"
 
 REQUIRED_COLLECTORS = {
     "tiktok-collector",
@@ -105,6 +108,32 @@ def main() -> int:
     for required in sorted(REQUIRED_COLLECTORS):
         if not (SKILLS_DIR / required / "SKILL.md").exists():
             errors.append(f"missing collector skill: {required}")
+
+    # The install manifest must match what is actually shipped.
+    if INDEX.exists():
+        try:
+            manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"skills/index.json: invalid JSON ({exc})")
+            manifest = {}
+        listed = {s.get("name", "") for s in manifest.get("skills", []) if isinstance(s, dict)}
+        on_disk = {p.parent.name for p in SKILLS_DIR.glob("*/SKILL.md")}
+        for name in sorted(on_disk - listed):
+            errors.append(f"skills/index.json: {name} exists but is not listed")
+        for name in sorted(listed - on_disk):
+            errors.append(f"skills/index.json: {name} is listed but has no SKILL.md")
+
+        # Index metadata must stay in sync with the tier table in install.sh.
+        installer = (ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
+        for entry in manifest.get("skills", []):
+            name = entry.get("name", "")
+            tier = entry.get("tier", "")
+            if not tier:
+                errors.append(f"skills/index.json: {name} has no tier")
+            elif f"{name}" not in installer:
+                errors.append(f"skills/index.json: {name} is missing from scripts/install.sh")
+    else:
+        errors.append("skills/index.json: missing install manifest")
 
     if errors:
         print("Skill validation failed:")

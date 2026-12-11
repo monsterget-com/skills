@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "runtime": "~/.monsterget/skills/<skill>",
+  "docs_dest": "~/.monsterget/",
+  "docs": ["CATALOG.md", "DATA-STANDARDS.md"],
+  "installer": "scripts/install.sh",
+  "note": "size_kb is copied content (runs/, __pycache__, *.pyc excluded). total_kb is the full install.",
+  "total_kb": 761,
+  "tiers": {
+    "collector": {
+      "summary": "Drive a real logged-in browser through the MonsterGet extension. Zero install deps.",
+      "default": true
+    },
+    "business": {
+      "summary": "Route a business question to the right skill and analyse what the collectors return.",
+      "default": false
+    },
+    "analysis": {
+      "summary": "Deterministic analysis over collector CSVs. Needs python 3.10+.",
+      "requires": ["python>=3.10"],
+      "default": false
+    },
+    "writer": {
+      "summary": "Thin adapters that turn a strategy brief into hooks, a week plan, and captions.",
+      "default": false
+    },
+    "local": {
+      "summary": "Text from local images and videos. No collector, no browser.",
+      "requires": ["python>=3.10"],
+      "optional": ["ffmpeg", "rapidocr", "faster-whisper", "funasr"],
+      "default": false
+    }
+  },
+  "skills": [
+    {
+      "name": "tiktok-collector",
+      "tier": "collector",
+      "size_kb": 133,
+      "types": 7,
+      "requires": [],
+      "runtime": ["bash", "browser-extension"],
+      "status": "stable"
+    },
+    {
+      "name": "x-collector",
+      "tier": "collector",
+      "size_kb": 57,
+      "types": 7,
+      "requires": [],
+      "runtime": ["bash", "browser-extension"],
+      "status": "stable"
+    },
+    {
+      "name": "linkedin-collector",
+      "tier": "collector",
+      "size_kb": 78,
+      "types": 5,
+      "requires": [],
+      "runtime": ["bash", "browser-extension"],
+      "status": "stable"
+    },
+    {
+      "name": "upwork-collector",
+      "tier": "collector",
+      "size_kb": 48,
+      "types": 1,
+      "requires": [],
+      "runtime": ["bash", "browser-extension"],
+      "status": "stable"
+    },
+    {
+      "name": "app-reviews-collector",
+      "tier": "collector",
+      "size_kb": 71,
+      "types": 2,
+      "requires": [],
+      "runtime": ["bash", "browser-extension"],
+      "status": "stable"
+    },
+    {
+      "name": "monsterget-business",
+      "tier": "business",
+      "size_kb": 7,
+      "requires": [],
+      "status": "stable"
+    },
+    {
+      "name": "monsterget-context",
+      "tier": "business",
+      "size_kb": 6,
+      "requires": [],
+      "status": "stable"
+    },
+    {
+      "name": "voc-miner",
+      "tier": "business",
+      "size_kb": 38,
+      "requires": ["tiktok-collector", "x-collector", "app-reviews-collector"],
+      "status": "stable"
+    },
+    {
+      "name": "freelance-lead-radar",
+      "tier": "business",
+      "size_kb": 19,
+      "requires": ["upwork-collector"],
+      "status": "stable"
+    },
+    {
+      "name": "app-reviews-analyst",
+      "tier": "analysis",
+      "size_kb": 51,
+      "requires": ["app-reviews-collector"],
+      "runtime": ["python>=3.10"],
+      "status": "stable"
+    },
+    {
+      "name": "tiktok-trend-decoder",
+      "tier": "analysis",
+      "size_kb": 121,
+      "requires": ["tiktok-collector"],
+      "runtime": ["python>=3.10"],
+      "status": "stable"
+    },
+    {
+      "name": "mg-hook-scripter",
+      "tier": "writer",
+      "size_kb": 7,
+      "requires": ["tiktok-trend-decoder"],
+      "status": "stable"
+    },
+    {
+      "name": "mg-content-planner",
+      "tier": "writer",
+      "size_kb": 7,
+      "requires": ["tiktok-trend-decoder"],
+      "status": "stable"
+    },
+    {
+      "name": "mg-caption-writer",
+      "tier": "writer",
+      "size_kb": 7,
+      "requires": ["tiktok-trend-decoder"],
+      "status": "stable"
+    },
+    {
+      "name": "media-text-extractor",
+      "tier": "local",
+      "size_kb": 111,
+      "requires": [],
+      "runtime": ["python>=3.10"],
+      "optional": ["ffmpeg", "rapidocr", "faster-whisper", "funasr"],
+      "status": "stable"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "viral-probe",
+      "reason": "no SKILL.md yet; not installable"
+    }
+  ]
+}

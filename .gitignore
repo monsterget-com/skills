@@ -4,6 +4,14 @@ Thumbs.db
 *.swp
 *~
 
+# Python
+__pycache__/
+*.pyc
+
+# Generated analysis runs (CSV/JSON/HTML are user data, not repo content)
+runs/
+skills/*/runs/
+
 # Sync bookkeeping
 .sync-state.json
 

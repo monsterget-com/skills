@@ -55,6 +55,20 @@ batches add < 10% new themes**. If not saturated by the tier cap, say so.
 
 **Minimum:** 3 competitors × 30 posts.
 
+### TikTok Trend Decoder
+
+| Tier | Videos | Comments | Total analyzed | Scrapes |
+|---|---:|---:|---:|---:|
+| Quick | 30–50 | 0–100 | 30–150 | 1–2 |
+| **Standard** | 100–300 | 200–500 | 300–800 | 2–4 |
+| Deep | 300–600 | 500–1,000 | 800–1,600 | 4–8 |
+
+**Minimum:** 30 unique videos in the window. Fewer → `Low` confidence,
+"directional". Comments are optional; without them, no audience section.
+
+**Window:** 7 days by default. 30 days is a different question and must be
+labelled. Re-run if the data is older than 14 days.
+
 ### Freelance Lead Radar
 
 | Tier | Queries | Unique jobs | Proposals drafted | Scrapes |
@@ -141,6 +155,17 @@ older than 90 days.
 | < 50 | Low |
 | 50–149 | Medium |
 | >= 150 | High |
+
+### TikTok Trend Decoder
+
+| Unique videos in window | Confidence |
+|---|---|
+| < 30 | Low |
+| 30–99 | Medium |
+| >= 100 | High |
+
+Downgrade one level if: no posted dates, window > 14 days, one query only, or
+fewer than 50 comments (audience signal only).
 
 ### Creator DD / Competitor
 

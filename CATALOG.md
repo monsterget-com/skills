@@ -29,6 +29,27 @@ items it analyzed, from which sources, in which date range, and why that is enou
   4. monsterget-context 可选：只在需要品牌语气/ICP/禁区时读
 ```
 
+### 一次性装整层（`scripts/install.sh`）
+
+整个仓可安装内容只有 **761 KB**，所以"整层安装"是合理选项，不必逐个装：
+
+```bash
+bash scripts/install.sh              # 仅 collector 层（默认）— 387 KB
+bash scripts/install.sh --all        # 全部 15 个 skill — 761 KB
+bash scripts/install.sh --tier business --tier analysis
+bash scripts/install.sh --list       # 看每层内容和真实体积
+```
+
+| Tier | 包含 | 体积 | 运行时依赖 |
+|---|---|---:|---|
+| `collector`（默认） | tiktok / x / linkedin / upwork / app-reviews | 387 KB | bash + 浏览器扩展 |
+| `business` | monsterget-business / monsterget-context / voc-miner / freelance-lead-radar | 70 KB | 对应 collector |
+| `analysis` | app-reviews-analyst / tiktok-trend-decoder | 172 KB | Python 3.10+ + collector CSV |
+| `writer` | mg-hook-scripter / mg-content-planner / mg-caption-writer | 21 KB | strategy-brief.json |
+| `local` | media-text-extractor | 111 KB | Python 3.10+；ffmpeg/OCR/ASR 可选 |
+
+机器可读清单在 `skills/index.json`（每层的依赖、体积、status）；`scripts/validate-skills.py` 会在清单与实际目录不一致时报错。安装器同时把 `CATALOG.md` 和 `DATA-STANDARDS.md` 复制到 `~/.monsterget/`，这样 skill 文档里的 `../../DATA-STANDARDS.md` 引用才不会悬空。
+
 ## 1. Collectors（数据层）
 
 | Skill | Platform | Types | 安装 |
@@ -61,6 +82,11 @@ items it analyzed, from which sources, in which date range, and why that is enou
 |---|---|---|---|
 | `voc-miner` | 跨平台用户之声：抱怨、需求、流失原因 | TikTok/X 评论 + App 评论 | ✅ main |
 | `app-reviews-analyst` | App 评论：双端差评、主题、趋势、竞品空位 | App Store/Play CSV | ✅ main |
+| `tiktok-trend-decoder` | 垂类什么在起量：钩子公式、2 个可拍变体、1 条避坑 | TikTok 视频/评论 CSV | ✅ main |
+| `mg-hook-scripter` | 这条视频前 3 秒怎么写 | `tiktok-trend-decoder` brief | ✅ main |
+| `mg-content-planner` | 这周发什么、怎么排、怎么批量拍 | `tiktok-trend-decoder` brief | ✅ main |
+| `mg-caption-writer` | caption、hashtag、封面文字、发布设置 | brief + 已通过的钩子 | ✅ main |
+| `media-text-extractor` | 本地图片/视频转文字：OCR + 语音转写 + 画面字幕，合并成带时间戳文稿 | 本地文件（无需 collector） | ✅ main |
 | `freelance-lead-radar` | 今天该投哪些 Upwork 单、怎么写 proposal | Upwork | ✅ main |
 | `creator-due-diligence` | 该签谁、该投谁、有没有风险 | TikTok/X | 📋 第二批 |
 | `competitor-teardown` | 竞品什么内容有效、我们该测什么 | TikTok/X | 📋 第二批 |
@@ -75,6 +101,11 @@ items it analyzed, from which sources, in which date range, and why that is enou
 |---|---|
 | 用户抱怨 / 跨平台 VOC / 产品需求 | `voc-miner` |
 | App 评论 / 双端对比 / 版本问题 / 竞品差评 | `app-reviews-analyst` |
+| 垂类爆款 / 什么在起量 / 钩子拆解 / 竞品内容打法 | `tiktok-trend-decoder` |
+| 写钩子 / 前 3 秒 / hook / 开头没人看 | `mg-hook-scripter` |
+| 一周计划 / 这周发什么 / 排期 | `mg-content-planner` |
+| 文案 / caption / hashtag / 发布设置 | `mg-caption-writer` |
+| 图片转文字 / 截图 OCR / 视频转文字稿 / 提取画面字幕 | `media-text-extractor` |
 | 达人 / 网红 / 合作 / 带货 / 背调 | `creator-due-diligence` |
 | 竞品 / 对标 / 内容策略 / 爆款 | `competitor-teardown` |
 | 招聘 / 人才地图 / 目标公司 / HR | `talent-map` |
@@ -102,6 +133,10 @@ npx skills add monsterget-com/skills --skill monsterget-business
 npx skills add monsterget-com/skills --skill voc-miner
 npx skills add monsterget-com/skills --skill freelance-lead-radar
 npx skills add monsterget-com/skills --skill app-reviews-analyst
+npx skills add monsterget-com/skills --skill tiktok-trend-decoder
+npx skills add monsterget-com/skills --skill mg-hook-scripter
+npx skills add monsterget-com/skills --skill mg-content-planner
+npx skills add monsterget-com/skills --skill mg-caption-writer
 ```
 
 ### Plugin（Claude Code / Codex）

@@ -1,0 +1,24 @@
+{
+  "run_id": "espresso-demo",
+  "out": "runs/espresso-demo",
+  "niche": {
+    "query": "espresso",
+    "source": "tag",
+    "market": "US",
+    "content_lang": "en",
+    "user_lang": "zh"
+  },
+  "datasets": [
+    {"kind": "videos", "path": "espresso-videos.csv"},
+    {"kind": "comments", "path": "espresso-comments.csv"}
+  ],
+  "options": {
+    "window_days": 7,
+    "window_reference": "max",
+    "top_n": 10,
+    "tier": "standard",
+    "language": "zh",
+    "exclude_ads": true,
+    "column_map": {}
+  }
+}

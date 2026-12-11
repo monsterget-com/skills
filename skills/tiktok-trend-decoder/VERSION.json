@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "skill": "1.0.0",
+  "brief_schema": "1.0",
+  "requires_python": ">=3.10",
+  "collector": "tiktok-collector>=1.2.0",
+  "scrapers_api": 4,
+  "changelog": "v1.0.0: first release — collector CSV in, follower-normalized outliers, T1-T10 hook inference, strategy-brief.json + brief.md + tables for the writer skills; e2e orchestrator with fixture mode."
+}

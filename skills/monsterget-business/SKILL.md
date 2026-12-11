@@ -15,7 +15,7 @@ metadata:
     requires:
       skills: [monsterget-context]
     outputs: ["selected skill + data plan + estimate"]
-    related: [voc-miner, creator-due-diligence, competitor-teardown, talent-map, aso-pulse, freelance-lead-radar, creator-growth-audit, job-fit-coach]
+    related: [voc-miner, tiktok-trend-decoder, mg-hook-scripter, mg-content-planner, mg-caption-writer, creator-due-diligence, competitor-teardown, talent-map, aso-pulse, freelance-lead-radar, creator-growth-audit, job-fit-coach]
 ---
 
 # MonsterGet Business Router
@@ -43,6 +43,10 @@ closest to the user's **decision**, not the data source.
 | 用户抱怨 / 差评 / 产品需求 / 评论分析 / VOC / voice of customer / churn reasons | `voc-miner` |
 | 达人 / 网红 / 合作 / 带货 / 背调 / influencer vetting / creator sourcing | `creator-due-diligence` |
 | 竞品 / 对标 / 内容策略 / 爆款 / competitor content / outlier | `competitor-teardown` |
+| 垂类什么在起量 / 爆款解码 / 钩子拆解 / what is working on TikTok / hook teardown | `tiktok-trend-decoder` |
+| 写钩子 / 前 3 秒 / script a hook | `mg-hook-scripter` |
+| 一周计划 / 这周发什么 / plan a week | `mg-content-planner` |
+| 文案 / caption / hashtag / 发布设置 | `mg-caption-writer` |
 | 招聘 / 人才地图 / 目标公司 / HR / talent map / org chart | `talent-map` |
 | App 评论 / ASO / 评分 / 版本回归 / app review analysis | `aso-pulse` |
 | Upwork / 接单 / 自由职业 / proposal / freelance leads | `freelance-lead-radar` |

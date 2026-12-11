@@ -122,6 +122,8 @@ After that, **every scrape is instant.** No more setup. Ever.
 | [💼 upwork-collector](skills/upwork-collector/SKILL.md) | Job search by URL, one/many pages, auto-all | 1 |
 | [⭐ app-reviews-collector](skills/app-reviews-collector/SKILL.md) | iOS App Store + Android Google Play reviews, multi-country/language | 2 |
 | [📊 app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | Review CSV → rating/theme/trend metrics + self-contained HTML report (Python 3.10+) | CSV → report |
+| [🔥 tiktok-trend-decoder](skills/tiktok-trend-decoder/SKILL.md) | TikTok videos + comments CSV → strategy brief: follower-normalized outliers, hook formulas, 2 filmable variants, 1 pitfall (Python 3.10+) | CSV → brief |
+| [🖼️ media-text-extractor](skills/media-text-extractor/SKILL.md) | Local images + videos → text: OCR, speech-to-text, and burned-in captions, merged with timestamps (Python 3.10+) | file → text |
 
 **22 scrapers total**, all through the same Agent API (`scrapers_api` v4; the catalog version is a content fingerprint that auto-updates — currently `19144`; extension **1.8.0+**, **1.12.0+** for App Store / Google Play reviews). More platforms will be added as the platform exposes
 them to the Agent API.
@@ -137,6 +139,10 @@ Collectors get data. Business and analysis skills turn data into decisions.
 | [voc-miner](skills/voc-miner/SKILL.md) | Voice-of-customer report from TikTok/X comments + App Store/Play reviews | ✅ |
 | [freelance-lead-radar](skills/freelance-lead-radar/SKILL.md) | Ranked Upwork leads + proposal drafts + pricing guidance | ✅ |
 | [app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | Deterministic review metrics + single-file HTML report, for iteration and sharing | ✅ |
+| [tiktok-trend-decoder](skills/tiktok-trend-decoder/SKILL.md) | Niche decode: videos + comments → strategy brief (hook formulas, variants, pitfall) for writer skills | ✅ |
+| [mg-hook-scripter](skills/mg-hook-scripter/SKILL.md) | Brief + idea → 2–3 filmable 3-second hooks (spoken / on-screen / visual) | ✅ |
+| [mg-content-planner](skills/mg-content-planner/SKILL.md) | Brief → capacity-limited week, sound shortlist, batching, one A/B | ✅ |
+| [mg-caption-writer](skills/mg-caption-writer/SKILL.md) | Approved hook → caption, 3–5 hashtags, cover text, settings (manual upload) | ✅ |
 | [tiktok-collector](skills/tiktok-collector/ONBOARDING.md) | Value-first onboarding: pick an outcome before setup, get a labelled Quick sample | ✅ |
 
 Start with `monsterget-context` (optional) → `monsterget-business` → the chosen skill.
@@ -166,6 +172,16 @@ saturation and confidence rules.
 
 > 💬 Install the app-reviews-analyst skill from https://github.com/monsterget-com/skills
 
+> 💬 Install the tiktok-trend-decoder skill from https://github.com/monsterget-com/skills
+
+> 💬 Install the media-text-extractor skill from https://github.com/monsterget-com/skills
+
+> 💬 Install the mg-hook-scripter skill from https://github.com/monsterget-com/skills
+
+> 💬 Install the mg-content-planner skill from https://github.com/monsterget-com/skills
+
+> 💬 Install the mg-caption-writer skill from https://github.com/monsterget-com/skills
+
 > 💬 Install the monsterget-context skill from https://github.com/monsterget-com/skills
 
 > 💬 Install the monsterget-business skill from https://github.com/monsterget-com/skills
@@ -185,6 +201,29 @@ That's it. The AI clones the repo, installs the runtime, and wires itself up.
 Because the runtime lives in one shared location (`~/.monsterget/skills/`), **every AI client on your machine shares it**. Install once, use it from Claude Code, Codex, Cursor, Cline — whatever you have.
 
 **Prefer to do it by hand?** See the `INSTALL.md` inside each skill folder for manual steps and per-client pointer locations.
+
+### Or install a whole tier in one command
+
+Total shippable content is **761 KB**, so "install everything" is a real option:
+
+```bash
+git clone https://github.com/monsterget-com/skills && cd skills
+bash scripts/install.sh              # collectors only (default) — 387 KB
+bash scripts/install.sh --all        # all 15 skills — 761 KB
+bash scripts/install.sh --list       # what each tier contains
+```
+
+| Tier | Skills | Size | Default |
+|---|---|---:|---|
+| `collector` | tiktok, x, linkedin, upwork, app-reviews | 387 KB | ✅ |
+| `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | 70 KB | |
+| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | 172 KB | |
+| `writer` | mg-hook-scripter, mg-content-planner, mg-caption-writer | 21 KB | |
+| `local` | media-text-extractor (python 3.10+, optional ffmpeg) | 111 KB | |
+
+`--all` is the right choice if you plan to use business skills (`voc-miner`,
+`freelance-lead-radar`), because they call the collectors. Per-skill installs
+still work; they just cost one extra round trip per dependency.
 
 **No shell access** (web-only chat like ChatGPT in a browser)? Paste the contents of the chosen `skills/<skill>/SKILL.md` into your custom instructions — the AI will guide you through the steps manually.
 
