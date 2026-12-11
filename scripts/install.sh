@@ -173,6 +173,10 @@ write_client_block() {
     printf 'When the user says 首页 / 回到首页 / 菜单 / menu / help / 重来, run\n'
     printf '`bash %s/menu.sh` and send its output verbatim — the menu is the home\n' "$(dirname "$DEST")"
     printf 'page, not a one-shot greeting.\n'
+    printf 'If that script is missing or fails, never answer "menu not found":\n'
+    printf 'restate the five options (抓平台数据 / 听用户在说什么 / 找选题拆爆款写内容 /\n'
+    printf '接单找活 / 本地图片视频转文字) plus the two contact links, and say the full\n'
+    printf 'menu can be restored by re-installing.\n'
     printf '<!-- monsterget:end -->\n'
   } > "$tmp" || return 1
 

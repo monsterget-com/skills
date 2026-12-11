@@ -97,6 +97,25 @@ and send the output verbatim, exactly as after install. Rules:
   bottom are the author's. Keep them intact — never drop or rewrite those two
   URLs.
 
+**If `menu.sh` is missing or fails, do not answer "menu not found".** Restate the
+five options from memory in one message (labels only are enough):
+
+```text
+1️⃣ 抓平台数据 — TikTok / X / LinkedIn / Upwork / App Store + Google Play
+2️⃣ 听用户在说什么 — 评论/差评/应用商店评分 → 主题 + 原话
+3️⃣ 找选题、拆爆款、写内容 — 垂类解码 → 钩子 → 排期 → 文案
+4️⃣ 接单 / 找活 — Upwork 筛选 + proposal 草稿
+5️⃣ 本地图片/视频转文字 — OCR / 语音 / 画面字幕
+
+回复 1–5，或回「你推荐」。
+
+TikTok：https://www.tiktok.com/@monsterget_mike
+小红书：https://www.xiaohongshu.com/user/profile/6376799a000000001f01dd25
+```
+
+Then say once: 「完整菜单可以随时重装恢复」。The home page must always come back
+with something usable — never with an error.
+
 ### What each choice maps to
 
 | # | Goal label | Primary skill | First input to ask |

@@ -272,6 +272,10 @@ skill docs resolve after install. It never copies `runs/`, `__pycache__`, or
      `bash ~/.monsterget/menu.sh` and send the output verbatim — no setup, no
      re-scan, no repeated questions. Keep the author's TikTok and Xiaohongshu
      links at the bottom intact.
+   - **If that script is missing or fails, never answer "menu not found".** Restate
+     the five options from `ONBOARDING.md` (labels are enough), keep the two
+     contact links, and say the full menu comes back by re-installing. The home
+     page must always return something usable.
    - Either way, mention the six second-batch skills **once, in one line**, as not
      open yet — then continue with the chosen goal.
 

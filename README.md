@@ -244,7 +244,9 @@ bash scripts/install.sh --client all       # every supported client file
 It appends a marked block that is replaced (not duplicated) on re-run.
 
 **The menu is the home page.** Say 首页 / 回到首页 / menu at any time and the AI
-prints the same menu again — no setup, no repeated questions. The bottom of the
+prints the same menu again — no setup, no repeated questions. If the installed
+`menu.sh` is ever missing, the AI falls back to a compact version of the same five
+options instead of an error. The bottom of the
 menu carries the author's contact:
 
 - TikTok: [@monsterget_mike](https://www.tiktok.com/@monsterget_mike)

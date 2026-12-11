@@ -193,6 +193,38 @@ case "$MENU" in
   *) bad "menu lost the contact block" ;;
 esac
 
+printf '\n== home menu fallback ==\n'
+# menu.sh alone, with no ONBOARDING.md anywhere: must still return a usable menu.
+LONE="$TMP/lone"
+mkdir -p "$LONE"
+cp "$ROOT/scripts/menu.sh" "$LONE/menu.sh"
+FB="$(MONSTERGET_HOME="$TMP/nohome" bash "$LONE/menu.sh" 2>&1)"
+FB_RC=$?
+if [ "$FB_RC" = "0" ]; then ok "fallback exits 0 (never an error)"; else bad "fallback exits $FB_RC"; fi
+FB_MISSING=""
+for label in "抓平台数据" "听用户在说什么" "找选题" "接单" "转成文字"; do
+  case "$FB" in *"$label"*) ;; *) FB_MISSING="$FB_MISSING $label" ;; esac
+done
+if [ -z "$FB_MISSING" ]; then
+  ok "fallback keeps all five labels"
+else
+  bad "fallback is missing:$FB_MISSING"
+fi
+case "$FB" in
+  *"www.tiktok.com/@monsterget_mike"*) ok "fallback keeps the contact links" ;;
+  *) bad "fallback lost the contact links" ;;
+esac
+# drift guard: every label in the fallback must exist in the full menu too
+DRIFT=""
+for label in "抓平台数据" "听用户在说什么" "找选题" "接单" "转成文字"; do
+  case "$MENU" in *"$label"*) ;; *) DRIFT="$DRIFT $label" ;; esac
+done
+if [ -z "$DRIFT" ]; then
+  ok "fallback labels match the full menu"
+else
+  bad "fallback drifted from the full menu:$DRIFT"
+fi
+
 printf '\n== update scripts ==\n'
 UPD=0
 while IFS= read -r f; do
