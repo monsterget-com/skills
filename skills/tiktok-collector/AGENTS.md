@@ -174,3 +174,17 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 | Not ready within the poll window | Extension missing / not logged in / tab closed / still queued | Keep the tab open until `ready`; the extension auto-closes after completion |
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait for running task to finish, then retry |
+
+## 能抓什么（用户问"能抓 TK 什么"时直接给这张表）
+
+| 你给什么 | 拿到什么 | 一次能抓 |
+|---|---|---:|
+| 关键词 | 视频搜索：标题、播放、点赞、评论、分享、发布时间、链接 | 1–300（默认 50） |
+| 关键词 | 达人搜索：昵称、粉丝、简介、主页链接 | 1–300（默认 30） |
+| 标签（不带 #） | 该标签下的视频 + 互动数据 | 1–300（默认 30） |
+| 账号 | 这个账号发过的全部视频 + 每条互动率 | 1–300（默认 50） |
+| 账号（可一次 50 个） | 主页资料：粉丝、简介、认证 | 每个 1 条 |
+| 视频链接 | 全部评论（可选含回复 / 每条最多几条回复） | 1–200（默认 50） |
+| 视频链接（可一次 50 条） | 视频详情，可选下载封面 / 音频 / 视频 | 每条 1 条 |
+
+先给这张表，再给 3–4 条可抄的句子，最后只问 1 个输入。不要一上来就问关键词。

@@ -92,7 +92,7 @@ in `.git/info/exclude` (machine-local, never committed).
 | `clawhub-upload/`, `agent/`, `.agents/`, `.claude/`, `skills-lock.json` | local install/upload artifacts |
 | `skills/viral-probe/` | unpublished — no `SKILL.md` yet, so it cannot be installed |
 
-Keep in the repo: `README.md` (all languages), `docs/`, `CATALOG.md`,
+Keep in the repo: `README.md` (all languages), `docs/` (incl. `docs/zh/capabilities.md`), `CATALOG.md`,
 `DATA-STANDARDS.md`, `MIGRATION.md`, `AGENTS.md`, `LICENSE`, `scripts/install.sh`,
 `scripts/selftest.sh`, `scripts/menu.sh`, `scripts/resolve-runtime.sh`,
 `scripts/validate-skills.py`,

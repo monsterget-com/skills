@@ -133,3 +133,11 @@ Output:
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait; page auto-retries |
 | `empty:true` | No matching jobs | Broaden query / check filters |
+
+## 能抓什么（用户问"能抓 Upwork 什么"时直接给这张表）
+
+| 你给什么 | 拿到什么 | 一次能抓 |
+|---|---|---:|
+| 搜索链接 + 页码（`pages=0` 翻到底） | 岗位列表：标题、预算、技能、发布时间、链接 | 每页 1–50（默认 10） |
+
+只有岗位搜索这一类。需求筛选、proposal 草稿属于 `freelance-lead-radar`，不要在这里承诺。

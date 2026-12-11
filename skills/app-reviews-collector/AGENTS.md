@@ -152,3 +152,12 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait for running task to finish, then retry |
 | Empty result | No reviews in that storefront/language, or filters too narrow | Try another country/language, widen the filters, or remove `since` |
+
+## 能抓什么（用户问"能抓应用商店什么"时直接给这张表）
+
+| 你给什么 | 拿到什么 | 一次能抓 |
+|---|---|---:|
+| App Store 链接 + 国家（`us,cn,jp`） | 评论：评分、标题、正文、版本、日期、开发者回复 | 最多 10,000（默认 500） |
+| Google Play 链接 + 语言（`en,zh-CN`） | 评论：评分、正文、版本、有用票、日期、开发者回复 | 最多 5,000（默认 500） |
+
+应用商店评论是公开数据，不需要登录商店。先给这张表，再给可抄的句子，最后只问 1 个输入。

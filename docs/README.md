@@ -13,10 +13,11 @@
 |---:|---|---|
 | 1 | [5 分钟上手](zh/getting-started.md) | 装什么、说什么、第一次能拿到什么 |
 | 2 | [安装与交互流程](zh/install-flow.md) | 一张总览图看完全程：装 → 首页菜单 → 小样 → 交付 → 下一步；你要做决定的只有 3 处 |
-| 3 | [业务菜单](zh/business-menu.md) | 9 类业务分别要什么输入、给什么结果、现在能不能做 |
-| 4 | [报告怎么读](zh/reading-reports.md) | 覆盖率、置信度、主题表、原话怎么用 |
-| 5 | [数据与隐私](zh/data-and-privacy.md) | 数据从哪来、存哪里、哪些不做 |
-| 6 | [常见问题](zh/faq.md) | Quick/Standard 区别、失败排查、能力边界 |
+| 3 | [能抓什么](zh/capabilities.md) | 22 个采集类型：给什么、拿到什么、一次能抓多少 |
+| 4 | [业务菜单](zh/business-menu.md) | 9 类业务分别要什么输入、给什么结果、现在能不能做 |
+| 5 | [报告怎么读](zh/reading-reports.md) | 覆盖率、置信度、主题表、原话怎么用 |
+| 6 | [数据与隐私](zh/data-and-privacy.md) | 数据从哪来、存哪里、哪些不做 |
+| 7 | [常见问题](zh/faq.md) | Quick/Standard 区别、失败排查、能力边界 |
 
 English quickstart: [Getting started](en/getting-started.md).
 

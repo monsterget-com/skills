@@ -151,3 +151,15 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait for running task to finish, then retry |
 | Empty `name` / `about` fields | Not logged into LinkedIn, or private profile | Ask the user to confirm they're logged into LinkedIn |
+
+## 能抓什么（用户问"能抓 LinkedIn 什么"时直接给这张表）
+
+| 你给什么 | 拿到什么 | 一次能抓 |
+|---|---|---:|
+| 主页链接（可一次 50 个） | 完整档案：头衔 + About 正文 | 每个 1 条 |
+| 主页链接（可一次 50 个） | 相似用户推荐 | 每个 1 条 |
+| 岗位链接（可一次 100 条） | 岗位详情 | 每条 1 条 |
+| 搜索链接 + 页码 | 岗位搜索 | 每页 25 条 |
+| 关键词（地区 / 行业 / 页码） | 人员搜索 | 每页 1–10 条 |
+
+先给这张表，再给可抄的句子，最后只问 1 个输入。

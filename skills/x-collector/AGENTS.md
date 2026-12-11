@@ -154,3 +154,17 @@ Output on success:
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait for running task; page auto-retries |
 | Empty fields | Not logged into X | Ask user to confirm X login |
+
+## 能抓什么（用户问"能抓 X 什么"时直接给这张表）
+
+| 你给什么 | 拿到什么 | 一次能抓 |
+|---|---|---:|
+| 关键词 | 搜索结果（热门 / 最新） | 1–100（默认 50） |
+| 关键词 | 用户搜索 | 1–100（默认 50） |
+| 用户链接（可一次 50 个） | 账号资料 | 每个 1 条 |
+| 账号 | 该账号的推文 | 1–100（默认 50） |
+| 推文链接（可一次 20 条） | 推文详情，可选下载图片 / 视频 / 封面 | 每条 1 条 |
+| 推文链接（可一次 10 条） | 评论（排序 / 是否含垃圾） | 1–1000（默认 200） |
+| 不用给 | 自己首页信息流（推荐 / 关注） | 1–100（默认 50） |
+
+先给这张表，再给可抄的句子，最后只问 1 个输入。

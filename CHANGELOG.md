@@ -4,6 +4,7 @@
 
 ### Added
 
+- Capability-first onboarding: every menu option now shows **what it can produce** before asking for input, then 3–4 copyable example sentences, then exactly one question. New `docs/zh/capabilities.md` lists all 22 collection types per platform (input → output → count range) straight from the live catalog, and each collector's `AGENTS.md` carries its own 平台 capability table so the agent can answer "你们能抓什么" at any time.
 - `docs/zh/install-flow.md` 首页新增「一张图看懂」总览：安装 → 首页菜单 → 小样计划 → 单输入 → 即时配置 → Quick 小样 → 交付 → A/B/C，含未开放能力的拦截分支与「首页」回路；并标出用户全程只需要做 3 次决定。原先的 6 张细节图保留为展开版。
 - Home-menu fallback: `scripts/menu.sh` prints a compact 5-option menu (with the contact card) when `ONBOARDING.md` cannot be found, so 首页 never returns an error. `ONBOARDING.md` and the client block written by `--client` both tell the agent to restate the five options rather than say "menu not found". `selftest.sh` asserts the fallback exits 0, keeps all five labels and both contact links, and that its labels still match the full menu (39 checks).
 - `scripts/menu.sh` — the menu is now the skill's **home page**, not a one-shot greeting. The installer drops it at `~/.monsterget/menu.sh`; saying 首页 / 回到首页 / 菜单 / menu / help / 重来 prints the same text again, with no setup and no repeated questions. The menu also ends with the author's contact card (TikTok @monsterget_mike + Xiaohongshu), and `selftest.sh` asserts both links and the 首页 hint survive any copy edit (35 checks).

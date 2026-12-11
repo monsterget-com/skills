@@ -57,6 +57,21 @@ else
     bad "validate-skills.py"
     "$PY" "$ROOT/scripts/validate-skills.py" 2>&1 | sed 's/^/      /'
   fi
+  if "$PY" "$ROOT/scripts/check-capabilities.py" >/dev/null 2>&1; then
+    ok "capability table matches the manifest (22 scrapers)"
+  else
+    bad "check-capabilities.py"
+    "$PY" "$ROOT/scripts/check-capabilities.py" 2>&1 | sed 's/^/      /'
+  fi
+  CAP_MISSING=""
+  for s in tiktok-collector x-collector linkedin-collector upwork-collector app-reviews-collector; do
+    grep -q '能抓什么' "$ROOT/skills/$s/AGENTS.md" 2>/dev/null || CAP_MISSING="$CAP_MISSING $s"
+  done
+  if [ -z "$CAP_MISSING" ]; then
+    ok "every collector can answer '能抓什么'"
+  else
+    bad "collector(s) without a capability table:$CAP_MISSING"
+  fi
 fi
 
 if [ "$QUICK" = "1" ]; then

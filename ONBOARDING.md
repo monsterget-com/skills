@@ -132,18 +132,122 @@ already given enough context to fill it in.
 
 ---
 
-## Step 2 — Mini plan, then exactly one input
+## Step 2 — 先给能力面，再问一个输入
 
-For the chosen goal, show: deliverable, sample size, and estimated time. Then ask
-**one** question — the input from the table above. Always offer a default:
+**Every choice follows the same three beats**, in this order:
+
+1. **能给你什么** — the concrete data shapes for that goal (a short table, not a
+   speech). For choice 1 this is the platform's capability surface; for 2–5 it is
+   the report/deliverable shape. Full per-scraper table:
+   `docs/zh/capabilities.md` (installed copy: `~/.monsterget/` has the repo docs
+   only if the user installed them; otherwise answer from this file).
+2. **小样计划** — sample size, estimated time, what the sample will contain.
+3. **只问 1 个输入** — one question, with 3–4 copyable example sentences and
+   "你推荐" as the escape hatch.
+
+Do not skip beat 1: the user cannot ask for something they do not know exists.
+
+### Choice 1 — 抓平台数据
+
+Ask which platform in one line, and show that platform's shapes:
+
+```text
+想抓哪个平台？TikTok / X / LinkedIn / Upwork / 应用商店。
+
+以 TikTok 为例，能抓这 7 类：视频搜索、达人搜索、标签内容、账号全部视频、
+账号主页资料、视频评论、视频详情。
+直接抄一句就能开始：
+- 抓 air fryer 的视频 50 条
+- 抓 @xxx 这个账号最近发的视频
+- 抓 #espresso 最近的内容
+- 这条视频的评论都抓一下：<链接>
+```
+
+Platform-specific shapes the agent must be able to state on demand
+(full table: `docs/zh/capabilities.md`):
+
+| Platform | Shapes | Typical input |
+|---|---|---|
+| TikTok | 视频搜索 / 达人搜索 / 标签 / 账号视频 / 主页资料 / 评论 / 详情 | 关键词、标签、账号、视频链接 |
+| X | 搜索 / 用户搜索 / 账号资料 / 账号推文 / 推文详情 / 推文评论 / 首页信息流 | 关键词、账号、推文链接 |
+| LinkedIn | 完整档案 / 相似用户 / 岗位详情 / 岗位搜索 / 人员搜索 | 主页链接、岗位链接、搜索链接 |
+| Upwork | 岗位搜索（单页 / 多页 / 翻到底） | 搜索链接 + 页数 |
+| 应用商店 | App Store 评论 / Google Play 评论 | App 链接 + 国家或语言 |
+
+### Choice 2 — 听用户在说什么
+
+Beat 1 (what you get):
+
+```text
+能给你的：
+- 5–10 个主题，每个带出现次数和严重度
+- 每个主题 3 条以上用户原话（带来源链接）
+- 3 条可以马上改的产品 / 客服 / 营销建议
+- 一份可以转成 PDF 的报告
+```
+
+Beat 2: Standard 档 1,000–2,000 条，来自至少 2 个来源，3–8 分钟；优先跑 300 条
+评论 / 500 条应用评论的小样。
+
+Beat 3 (one input): 品牌/产品名、App 链接，或一条视频/推文链接。
+
+### Choice 3 — 找选题 / 拆爆款 / 写内容
+
+Beat 1:
+
+```text
+能给你的：
+- 这个垂类最近什么在起量（按粉丝量归一化，不是看绝对播放）
+- 3 个正在生效的钩子公式 + 2 个可以直接拍的变体
+- 1 条有数据支撑的避坑提醒
+- 如果要，接着给你：单条视频的钩子、一周排期、文案和标签
+```
+
+Beat 2: 3–5 分钟小样，20–50 条视频 + 评论。
+
+Beat 3: 垂类关键词，或者一个竞品账号。
+
+### Choice 4 — 接单 / 找活
+
+Beat 1:
+
+```text
+能给你的：
+- 按匹配度排序的 Top 10 岗位（预算、投标数、客户质量、发布时间、风险标记）
+- 前 5 个岗位各一份 proposal 草稿（只起草，不代投）
+- 报价区间建议和"什么时候该放弃"
+- 一份每天 70 分钟的接单节奏
+```
+
+Beat 2: Standard 档 100–200 个岗位，5–8 分钟；先跑 30–50 个的小样。
+
+Beat 3: 技能 + 报价 + 远程/时区（例：`React + TS，$60/小时，远程，UTC+8`）。
+
+### Choice 5 — 本地素材转文字
+
+Beat 1:
+
+```text
+能给你的：
+- 图片：截图 / 海报 / 聊天记录里的文字（OCR）
+- 视频：说了什么（带时间戳的文字稿）
+- 视频：画面上烧进去的字幕和标题（跟语音合并，同一句标 both）
+- 输出：text.md / text.json / srt 字幕
+```
+
+Beat 2: 本地跑，不用联网，速度取决于文件大小。
+
+Beat 3: 文件或文件夹路径。
+
+### Then
+
+Always end the beat-3 question with:
 
 ```text
 没有的话回复「你推荐」，我先用行业默认词。
 ```
 
 Never ask two things at once. Never show setup yet.
-
----
 
 ## Step 3 — Just-in-time setup (only what this goal needs)
 
