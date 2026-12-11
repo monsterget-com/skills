@@ -11,6 +11,7 @@
 [![10M Credits](https://img.shields.io/badge/📦-10M%20on%20Signup-FF9800?style=flat-square)](https://monsterget.com)
 [![Install via npx skills](https://img.shields.io/badge/🧩-Install%20via%20skills.sh-000?style=flat-square)](https://skills.sh)
 [![Install via Claude Code](https://img.shields.io/badge/⚡-Install%20via%20Claude%20Code-6B46C1?style=flat-square)](https://github.com/monsterget-com/skills)
+[![ci](https://github.com/monsterget-com/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/monsterget-com/skills/actions/workflows/ci.yml)
 
 ---
 

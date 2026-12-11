@@ -94,15 +94,20 @@ in `.git/info/exclude` (machine-local, never committed).
 
 Keep in the repo: `README.md` (all languages), `docs/`, `CATALOG.md`,
 `DATA-STANDARDS.md`, `MIGRATION.md`, `AGENTS.md`, `LICENSE`, `scripts/install.sh`,
-`scripts/resolve-runtime.sh`, `scripts/validate-skills.py`, `skills/index.json`,
-and the 15 shipped `skills/<name>/` folders.
+`scripts/selftest.sh`, `scripts/resolve-runtime.sh`, `scripts/validate-skills.py`,
+`skills/index.json`, `.github/workflows/ci.yml`, and the 15 shipped
+`skills/<name>/` folders.
 
-Before pushing, run both gates:
+Before pushing, run the gate (this is exactly what CI runs):
 
 ```bash
-python scripts/validate-skills.py
-bash scripts/install.sh --dry-run
+bash scripts/selftest.sh
 ```
+
+It syntax-checks every shell script, validates the manifest, installs all 15
+skills into a temp dir and asserts the result (15 skill folders, four-part docs,
+no `runs/` `tests/` `__pycache__` leakage, idempotent pointer, valid `--json`,
+non-zero exit on bad input). Use `--quick` to skip the installer exercises.
 
 ## Installing a skill
 

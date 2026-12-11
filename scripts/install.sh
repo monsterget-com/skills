@@ -102,7 +102,8 @@ copy_dir() {
   mkdir -p "$dst" || return 1
   if command -v tar >/dev/null 2>&1; then
     ( cd "$src" && tar -cf - \
-        --exclude=runs --exclude=__pycache__ --exclude='*.pyc' \
+        --exclude=runs --exclude=tests --exclude=.venv \
+        --exclude=__pycache__ --exclude='*.pyc' \
         --exclude=.DS_Store --exclude='.sync-state.json' . ) \
       | ( cd "$dst" && tar -xf - ) || return 1
   else
