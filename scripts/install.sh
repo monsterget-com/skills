@@ -12,13 +12,22 @@
 #   bash scripts/install.sh --dest /tmp/skills --dry-run
 #   bash scripts/install.sh --list             # show tiers, sizes, deps
 #   bash scripts/install.sh --pointer AGENTS.md
+#   bash scripts/install.sh --menu              # print the first message, verbatim
+#   bash scripts/install.sh --client claude     # write that message into CLAUDE.md
 #
 # Layout produced (default dest = $MONSTERGET_HOME/skills or ~/.monsterget/skills):
 #   <dest>/<skill>/...                  one folder per installed skill
 #   <dest>/../CATALOG.md                docs skills reference as ../../<doc>
 #   <dest>/../DATA-STANDARDS.md
+#   <dest>/../ONBOARDING.md             the first message after a repo install
 #
-# Generated working data (runs/, __pycache__, *.pyc) is never copied.
+# --client picks the file your AI client actually reads: claude (CLAUDE.md),
+# codex (AGENTS.md), cursor (.cursor/rules/monsterget.mdc), copilot
+# (.github/copilot-instructions.md), gemini (GEMINI.md), cline (.clinerules/),
+# roo (.roo/rules/), kilo (.kilocode/rules/), aider (CONVENTIONS.md),
+# windsurf (.windsurfrules), or all. It appends an idempotent marked block.
+#
+# Generated working data (runs/, tests/, .venv/, __pycache__, *.pyc) is never copied.
 set -u
 
 SRC_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,13 +40,17 @@ TIER_WRITER="mg-hook-scripter mg-content-planner mg-caption-writer"
 TIER_LOCAL="media-text-extractor"
 ALL_TIERS="collector business analysis writer local"
 DOCS="CATALOG.md DATA-STANDARDS.md ONBOARDING.md"
+MENU_SRC="$SRC_ROOT/ONBOARDING.md"
 
 DEST="${MONSTERGET_HOME:-$HOME/.monsterget}/skills"
 DRY=0
 JSON=0
 LIST=0
+MENU=0
 COPY_DOCS=1
 POINTER=""
+CLIENT=""
+CLIENT_DIR="."
 SELECTED=""
 TIER_SELECTED=""
 
@@ -112,6 +125,77 @@ copy_dir() {
   return 0
 }
 
+# The first message after a repo install. Single source of truth is
+# ONBOARDING.md between the menu markers, so the text cannot drift.
+menu_text() {
+  [ -f "$MENU_SRC" ] || return 1
+  awk '/<!-- menu:start -->/ { f = 1; next }
+       /<!-- menu:end -->/   { f = 0 }
+       f' "$MENU_SRC" \
+    | sed 's/^```.*$//' \
+    | awk 'NF { if (printed) for (i = 1; i <= blank; i++) print ""; blank = 0; print; printed = 1; next }
+           { blank++ }'
+}
+
+# Where each client actually looks for project instructions.
+client_path() {
+  case "$1" in
+    claude)   printf 'CLAUDE.md' ;;
+    codex)    printf 'AGENTS.md' ;;
+    cursor)   printf '.cursor/rules/monsterget.mdc' ;;
+    copilot)  printf '.github/copilot-instructions.md' ;;
+    gemini)   printf 'GEMINI.md' ;;
+    cline)    printf '.clinerules/monsterget.md' ;;
+    roo)      printf '.roo/rules/monsterget.md' ;;
+    kilo)     printf '.kilocode/rules/monsterget.md' ;;
+    aider)    printf 'CONVENTIONS.md' ;;
+    windsurf) printf '.windsurfrules' ;;
+    *) return 1 ;;
+  esac
+}
+
+# Append (or replace) one marked block, so re-running never duplicates it.
+write_client_block() {
+  client="$1"
+  rel="$(client_path "$client")" || return 1
+  target="$CLIENT_DIR/$rel"
+  tmp="$CLIENT_DIR/.monsterget-block.$$"
+
+  {
+    printf '<!-- monsterget:start -->\n'
+    if [ "${rel##*.}" = "mdc" ]; then
+      printf -- '---\ndescription: MonsterGet onboarding (first message)\nalwaysApply: true\n---\n\n'
+    fi
+    printf '## MonsterGet — first message after install\n\n'
+    printf 'Send the block below verbatim as your first message to the user: do not\n'
+    printf 'summarise it, do not list installed skills, do not add setup steps. Full\n'
+    printf 'rules: `%s`.\n\n' "$(dirname "$DEST")/ONBOARDING.md"
+    menu_text
+    printf '\n'
+    printf 'For later data requests: read `%s/monsterget-business/SKILL.md` and route\n' "$DEST"
+    printf 'from there. Not-yet-shipped capabilities are marked 🚧 — say so, never\n'
+    printf 'substitute silently.\n'
+    printf '<!-- monsterget:end -->\n'
+  } > "$tmp" || return 1
+
+  mkdir -p "$(dirname "$target")" 2>/dev/null || true
+  if [ -f "$target" ] && grep -q '<!-- monsterget:start -->' "$target" 2>/dev/null; then
+    awk -v blockfile="$tmp" '
+      /<!-- monsterget:start -->/ {
+        while ((getline line < blockfile) > 0) print line
+        close(blockfile); skip = 1; next
+      }
+      /<!-- monsterget:end -->/ { skip = 0; next }
+      !skip { print }
+    ' "$target" > "$target.tmp.$$" && mv "$target.tmp.$$" "$target"
+  else
+    [ -f "$target" ] && printf '\n' >> "$target"
+    cat "$tmp" >> "$target"
+  fi
+  rm -f "$tmp"
+  printf '%s' "$rel"
+}
+
 show_list() {
   installed_root="${MONSTERGET_HOME:-$HOME/.monsterget}/skills"
   note "MonsterGet skills — tiers"
@@ -142,6 +226,9 @@ while [ $# -gt 0 ]; do
                   add_skill "$2"; shift ;;
     --dest)       [ $# -ge 2 ] || die "--dest needs a value"; DEST="$2"; shift ;;
     --pointer)    [ $# -ge 2 ] || die "--pointer needs a file path"; POINTER="$2"; shift ;;
+    --client)     [ $# -ge 2 ] || die "--client needs a value (or: all)"; CLIENT="$2"; shift ;;
+    --client-dir) [ $# -ge 2 ] || die "--client-dir needs a path"; CLIENT_DIR="$2"; shift ;;
+    --menu)       MENU=1 ;;
     --no-docs)    COPY_DOCS=0 ;;
     --dry-run|-n) DRY=1 ;;
     --list)       LIST=1 ;;
@@ -153,6 +240,16 @@ while [ $# -gt 0 ]; do
 done
 
 [ "$LIST" = "1" ] && { show_list; exit 0; }
+
+if [ "$MENU" = "1" ]; then
+  menu_text || die "cannot read the menu from $MENU_SRC"
+  exit 0
+fi
+
+[ "$CLIENT" = "all" ] && CLIENT="claude codex cursor copilot gemini cline roo kilo aider windsurf"
+for c in $CLIENT; do
+  client_path "$c" >/dev/null 2>&1 || die "unknown client: $c (try --help)"
+done
 
 # Default = collectors, so a bare run never dumps every skill.
 if [ -z "$SELECTED" ]; then
@@ -229,15 +326,22 @@ if [ -n "$POINTER" ]; then
   fi
 fi
 
+CLIENTS_OK=""
+for c in $CLIENT; do
+  rel="$(write_client_block "$c")" && CLIENTS_OK="$CLIENTS_OK $rel"
+done
+
 # --- report -----------------------------------------------------------------
 if [ "$JSON" = "1" ]; then
   jskills=""
   for s in $OK; do jskills="$jskills${jskills:+,}\"$s\""; done
   jdocs=""
   for d in $DOCS_OK; do jdocs="$jdocs${jdocs:+,}\"$d\""; done
-  printf '{"status":"%s","dest":"%s","skills":[%s],"docs":[%s],"kb":%s,"failed":"%s"}\n' \
+  jclients=""
+  for c in $CLIENTS_OK; do jclients="$jclients${jclients:+,}\"$c\""; done
+  printf '{"status":"%s","dest":"%s","skills":[%s],"docs":[%s],"kb":%s,"clients":[%s],"failed":"%s"}\n' \
     "$( [ -z "$FAILED" ] && echo ok || echo partial )" \
-    "$DEST" "$jskills" "$jdocs" "$total_kb" "$(printf '%s' "$FAILED" | sed 's/^ *//')"
+    "$DEST" "$jskills" "$jdocs" "$total_kb" "$jclients" "$(printf '%s' "$FAILED" | sed 's/^ *//')"
 else
   note "installed into $DEST"
   for s in $OK; do
@@ -249,12 +353,21 @@ else
   fi
   note "total ${total_kb} KB"
   note "pointer: ${POINTER_LINE:-not written (pass --pointer <file> to add one line)}"
+  if [ -n "$CLIENTS_OK" ]; then
+    for c in $CLIENTS_OK; do note "first message written into $CLIENT_DIR/$c"; done
+  else
+    note "first message: not written (pass --client claude|cursor|copilot|... to add it)"
+  fi
   if [ -d "$DEST/analysis" ] || [ -n "$(printf '%s' "$OK" | grep -E 'analysis|trend-decoder|analyst')" ]; then
     note "note: analysis skills need python 3.10+"
   fi
   if printf '%s' "$OK" | grep -q 'media-text-extractor'; then
     note "note: media-text-extractor needs python 3.10+; ffmpeg/whisper/rapidocr are optional (raise -h at runtime via --doctor)"
   fi
+  note ""
+  note "----- first message (paste verbatim) -----"
+  menu_text
+  note "-----------------------------------------"
 fi
 
 [ -z "$FAILED" ] || exit 1

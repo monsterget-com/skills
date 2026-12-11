@@ -40,6 +40,7 @@ Only show the menu again when the user picks B, or when there is no saved goal.
 
 ## Step 1 — The menu (exact copy)
 
+<!-- menu:start -->
 ```text
 装好了 ✅ 一共 15 个能力，其中 10 个现在就能用。先不用配置，告诉我你想先拿到什么：
 
@@ -59,14 +60,15 @@ Only show the menu again when the user picks B, or when there is no saved goal.
    截图 OCR、视频转文字稿、画面上的字幕
 
 回复 1–5；不确定就回复「你推荐」。
-```
 
-Second line, only once, in the same message:
-
-```text
 （另外还有 6 个能力在第二批：达人背调、竞品拆解、人才地图、ASO 深度、账号诊断、
 求职匹配 —— 还没开放，你要的话我会说清楚，并给你现在能做的最接近版本。）
 ```
+<!-- menu:end -->
+
+The block above is the **entire** first message. `scripts/install.sh --menu` prints
+it verbatim — paste that output instead of retyping it, so the text is identical
+on every client. Do not split the second line into a separate message.
 
 ### What each choice maps to
 

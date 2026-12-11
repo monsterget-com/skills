@@ -227,10 +227,21 @@ bash scripts/install.sh --list       # what each tier contains
 still work; they just cost one extra round trip per dependency.
 
 **What you see right after a repo install:** no setup wall, no list of installed
-skills — a menu of 5 outcomes (抓平台数据 / 听用户在说什么 / 找选题拆爆款写内容 /
+skills — the menu printed by `install.sh --menu` (5 outcomes) (抓平台数据 / 听用户在说什么 / 找选题拆爆款写内容 /
 接单找活 / 本地素材转文字). Pick one, give one input, and the AI shows only the
 setup that goal needs. Six second-batch skills are named once as "not open yet".
 Full copy and rules: [`ONBOARDING.md`](ONBOARDING.md).
+
+To make that first message reliable, let the installer write it into the file your
+client actually reads:
+
+```bash
+bash scripts/install.sh --client claude    # CLAUDE.md
+bash scripts/install.sh --client cursor    # .cursor/rules/monsterget.mdc
+bash scripts/install.sh --client all       # every supported client file
+```
+
+It appends a marked block that is replaced (not duplicated) on re-run.
 
 **No shell access** (web-only chat like ChatGPT in a browser)? Paste the contents of the chosen `skills/<skill>/SKILL.md` into your custom instructions — the AI will guide you through the steps manually.
 

@@ -4,6 +4,7 @@
 
 ### Added
 
+- `install.sh --menu` prints the post-install first message **verbatim**, extracted from the marked block in `ONBOARDING.md` so the text cannot drift from the doc. `install.sh --client claude|cursor|copilot|gemini|cline|roo|kilo|aider|windsurf|all` writes that message into the file each client actually reads (`CLAUDE.md`, `.cursor/rules/monsterget.mdc`, `.github/copilot-instructions.md`, `GEMINI.md`, ...) as an idempotent marked block; without it nothing is written into the user's project. `selftest.sh` now asserts the menu has all 5 options, keeps the second-batch line, has no code fences, starts with the greeting, and that the client block is written once (29 checks).
 - `ONBOARDING.md` — repo-level first message. A repo install (`--all`, `--collectors`, several skills) now has its own value-first menu: 5 outcomes (抓数据 / 听用户在说什么 / 找选题写内容 / 接单 / 本地转文字), one input, just-in-time setup, and the six second-batch skills named once as not open. The installer copies it to `~/.monsterget/ONBOARDING.md`.
 - `docs/zh/install-flow.md` — 用户可见的安装与交互流程（5 张流程图）：安装引导、TikTok 采集完整交互、其他采集器首次交互、业务问题路由、未开放能力的拦截规则，以及一次会话最多问几次。
 - Router 降级：第二批 6 个未发布 skill（`creator-due-diligence` `competitor-teardown` `talent-map` `aso-pulse` `creator-growth-audit` `job-fit-coach`）在 `monsterget-business` 路由表与 `CATALOG.md` 中标记为 🚧，并新增规则：不执行、不假装、不静默替代，必须明说并给出最接近的已开放方案。

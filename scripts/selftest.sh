@@ -127,6 +127,53 @@ if [ -n "$PY" ]; then
   fi
 fi
 
+printf '\n== first message ==\n'
+MENU="$(bash "$ROOT/scripts/install.sh" --menu 2>&1)"
+MENU_LINES="$(printf '%s\n' "$MENU" | wc -l | tr -d ' ')"
+MISSING_OPT=""
+for label in "抓平台数据" "听用户在说什么" "找选题" "接单" "转成文字"; do
+  case "$MENU" in *"$label"*) ;; *) MISSING_OPT="$MISSING_OPT $label" ;; esac
+done
+if [ -z "$MISSING_OPT" ] && [ "$MENU_LINES" -ge 20 ]; then
+  ok "--menu prints the 5-option menu ($MENU_LINES lines)"
+else
+  bad "--menu is wrong (missing options:$MISSING_OPT, lines=$MENU_LINES)"
+fi
+case "$MENU" in *"还没开放"*) ok "--menu keeps the second-batch disclaimer" ;; *) bad "--menu dropped the second-batch line" ;; esac
+case "$MENU" in *'```'*) bad "--menu leaked a code fence" ;; *) ok "--menu has no code fences" ;; esac
+if printf '%s' "$MENU" | head -1 | grep -q '装好了'; then
+  ok "--menu starts with the greeting (no leading blank line)"
+else
+  bad "--menu does not start with the greeting"
+fi
+
+PROJ="$TMP/proj"
+mkdir -p "$PROJ"
+bash "$ROOT/scripts/install.sh" --collectors --dest "$TMP/cli/skills" --client claude --client-dir "$PROJ" >/dev/null 2>&1
+bash "$ROOT/scripts/install.sh" --collectors --dest "$TMP/cli/skills" --client claude --client-dir "$PROJ" >/dev/null 2>&1
+if [ -f "$PROJ/CLAUDE.md" ] && grep -q 'monsterget:start' "$PROJ/CLAUDE.md"; then
+  ok "--client claude writes CLAUDE.md"
+else
+  bad "--client claude did not write CLAUDE.md"
+fi
+START_N="$(grep -c 'monsterget:start' "$PROJ/CLAUDE.md" 2>/dev/null || echo 0)"
+END_N="$(grep -c 'monsterget:end' "$PROJ/CLAUDE.md" 2>/dev/null || echo 0)"
+if [ "$START_N" = "1" ] && [ "$END_N" = "1" ]; then
+  ok "--client block is idempotent"
+else
+  bad "--client block duplicated ($START_N start / $END_N end)"
+fi
+if grep -q '装好了' "$PROJ/CLAUDE.md"; then
+  ok "client file carries the menu text"
+else
+  bad "client file has no menu text"
+fi
+if bash "$ROOT/scripts/install.sh" --client no-such-client >/dev/null 2>&1; then
+  bad "unknown --client should exit non-zero"
+else
+  ok "unknown --client exits non-zero"
+fi
+
 printf '\n== update scripts ==\n'
 UPD=0
 while IFS= read -r f; do

@@ -32,6 +32,10 @@ flowchart TD
 
 **你要做的只有两件事**：说出目标；在准备清单里回复浏览器名 + "好了"。
 
+> 第一条消息由脚本 `install.sh --menu` 输出固定文本，不由 AI 现场发挥；
+> 用 `--client claude|cursor|copilot|gemini|...` 可以让安装器把它写进对应客户端
+> 真正会读的规则文件（`CLAUDE.md`、`.cursor/rules/` 等），这样换客户端也一致。
+
 ---
 
 ## 2. TikTok 采集的完整交互（唯一有"选项菜单"的 skill）

@@ -156,7 +156,17 @@ bash scripts/install.sh --skill voc-miner  # one skill (repeatable)
 bash scripts/install.sh --list             # tiers, real sizes, runtime deps
 bash scripts/install.sh --dest /custom/skills --dry-run
 bash scripts/install.sh --pointer AGENTS.md   # append ONE routing line, idempotent
+bash scripts/install.sh --menu                # print the first message, verbatim
+bash scripts/install.sh --client claude       # write that message into CLAUDE.md
 ```
+
+`--client` writes the first message into the file your AI client actually reads:
+`claude` → `CLAUDE.md`, `codex` → `AGENTS.md`, `cursor` →
+`.cursor/rules/monsterget.mdc`, `copilot` → `.github/copilot-instructions.md`,
+`gemini` → `GEMINI.md`, `cline` → `.clinerules/`, `roo` → `.roo/rules/`,
+`kilo` → `.kilocode/rules/`, `aider` → `CONVENTIONS.md`, `windsurf` →
+`.windsurfrules`, or `all`. The block is marked and replaced on re-run, never
+duplicated. Without `--client`, nothing is written into the user's project.
 
 Tiers: `collector` (5, default) → `business` (4) → `analysis` (2) → `writer` (3)
 → `local` (1). `skills/index.json` is the machine-readable manifest (tier, size,
@@ -249,10 +259,12 @@ skill docs resolve after install. It never copies `runs/`, `__pycache__`, or
      Otherwise follow its setup guide (extension → monsterget.com login → target
      site login when required; app-store reviews need no store login), the manual
      confirmation step, and `choose-browser.sh`.
-   - **The repo installed** (several skills, `--all`, `--collectors`) → read
-     `ONBOARDING.md` at the repo root and show the **5-outcome menu**
-     (抓数据 / 听用户在说什么 / 找选题写内容 / 接单 / 本地转文字). Never answer a
-     repo install with a list of installed skills, and never open with setup steps.
+   - **The repo installed** (several skills, `--all`, `--collectors`) → run
+     `bash <repo>/scripts/install.sh --menu` and send **that output verbatim** as
+     the first message. Do not retype or paraphrase it: the script is the source
+     of truth for the 5-outcome menu (抓数据 / 听用户在说什么 / 找选题写内容 /
+     接单 / 本地转文字). Never answer a repo install with a list of installed
+     skills, and never open with setup steps.
    - Either way, mention the six second-batch skills **once, in one line**, as not
      open yet — then continue with the chosen goal.
 
