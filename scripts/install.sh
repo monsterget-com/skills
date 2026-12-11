@@ -126,15 +126,10 @@ copy_dir() {
 }
 
 # The first message after a repo install. Single source of truth is
-# ONBOARDING.md between the menu markers, so the text cannot drift.
+# ONBOARDING.md between the menu markers, read by scripts/menu.sh — so the
+# installer, the installed ~/.monsterget/menu.sh and the doc cannot drift.
 menu_text() {
-  [ -f "$MENU_SRC" ] || return 1
-  awk '/<!-- menu:start -->/ { f = 1; next }
-       /<!-- menu:end -->/   { f = 0 }
-       f' "$MENU_SRC" \
-    | sed 's/^```.*$//' \
-    | awk 'NF { if (printed) for (i = 1; i <= blank; i++) print ""; blank = 0; print; printed = 1; next }
-           { blank++ }'
+  MONSTERGET_MENU_SRC="$MENU_SRC" bash "$SRC_ROOT/scripts/menu.sh"
 }
 
 # Where each client actually looks for project instructions.
@@ -174,7 +169,10 @@ write_client_block() {
     printf '\n'
     printf 'For later data requests: read `%s/monsterget-business/SKILL.md` and route\n' "$DEST"
     printf 'from there. Not-yet-shipped capabilities are marked 🚧 — say so, never\n'
-    printf 'substitute silently.\n'
+    printf 'substitute silently.\n\n'
+    printf 'When the user says 首页 / 回到首页 / 菜单 / menu / help / 重来, run\n'
+    printf '`bash %s/menu.sh` and send its output verbatim — the menu is the home\n' "$(dirname "$DEST")"
+    printf 'page, not a one-shot greeting.\n'
     printf '<!-- monsterget:end -->\n'
   } > "$tmp" || return 1
 
@@ -306,6 +304,12 @@ if [ "$COPY_DOCS" = "1" ]; then
       cp "$SRC_ROOT/$d" "$DOCDEST/$d" && DOCS_OK="$DOCS_OK $d"
     fi
   done
+  # The menu must stay re-openable after install: "首页" runs this copy.
+  if [ -f "$SRC_ROOT/scripts/menu.sh" ]; then
+    cp "$SRC_ROOT/scripts/menu.sh" "$DOCDEST/menu.sh" 2>/dev/null &&
+      chmod +x "$DOCDEST/menu.sh" 2>/dev/null
+    DOCS_OK="$DOCS_OK menu.sh"
+  fi
 fi
 
 POINTER_LINE=""

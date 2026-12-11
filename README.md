@@ -243,6 +243,13 @@ bash scripts/install.sh --client all       # every supported client file
 
 It appends a marked block that is replaced (not duplicated) on re-run.
 
+**The menu is the home page.** Say 首页 / 回到首页 / menu at any time and the AI
+prints the same menu again — no setup, no repeated questions. The bottom of the
+menu carries the author's contact:
+
+- TikTok: [@monsterget_mike](https://www.tiktok.com/@monsterget_mike)
+- 小红书: [monsterget](https://www.xiaohongshu.com/user/profile/6376799a000000001f01dd25)
+
 **No shell access** (web-only chat like ChatGPT in a browser)? Paste the contents of the chosen `skills/<skill>/SKILL.md` into your custom instructions — the AI will guide you through the steps manually.
 
 > **Migrating from the old single-skill layout** (`~/.monsterget/skill/`)? Move it once:

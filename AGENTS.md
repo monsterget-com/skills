@@ -94,7 +94,8 @@ in `.git/info/exclude` (machine-local, never committed).
 
 Keep in the repo: `README.md` (all languages), `docs/`, `CATALOG.md`,
 `DATA-STANDARDS.md`, `MIGRATION.md`, `AGENTS.md`, `LICENSE`, `scripts/install.sh`,
-`scripts/selftest.sh`, `scripts/resolve-runtime.sh`, `scripts/validate-skills.py`,
+`scripts/selftest.sh`, `scripts/menu.sh`, `scripts/resolve-runtime.sh`,
+`scripts/validate-skills.py`,
 `skills/index.json`, `.github/workflows/ci.yml`, and the 15 shipped
 `skills/<name>/` folders.
 
@@ -157,6 +158,7 @@ bash scripts/install.sh --list             # tiers, real sizes, runtime deps
 bash scripts/install.sh --dest /custom/skills --dry-run
 bash scripts/install.sh --pointer AGENTS.md   # append ONE routing line, idempotent
 bash scripts/install.sh --menu                # print the first message, verbatim
+bash scripts/menu.sh                         # same text, also installed as ~/.monsterget/menu.sh
 bash scripts/install.sh --client claude       # write that message into CLAUDE.md
 ```
 
@@ -265,6 +267,11 @@ skill docs resolve after install. It never copies `runs/`, `__pycache__`, or
      of truth for the 5-outcome menu (抓数据 / 听用户在说什么 / 找选题写内容 /
      接单 / 本地转文字). Never answer a repo install with a list of installed
      skills, and never open with setup steps.
+   - **The menu is the home page, not a one-shot greeting.** When the user says
+     首页 / 回到首页 / 菜单 / 我还能做什么 / menu / help / 重来, run
+     `bash ~/.monsterget/menu.sh` and send the output verbatim — no setup, no
+     re-scan, no repeated questions. Keep the author's TikTok and Xiaohongshu
+     links at the bottom intact.
    - Either way, mention the six second-batch skills **once, in one line**, as not
      open yet — then continue with the chosen goal.
 

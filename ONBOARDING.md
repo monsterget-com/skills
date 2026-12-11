@@ -63,12 +63,39 @@ Only show the menu again when the user picks B, or when there is no saved goal.
 
 （另外还有 6 个能力在第二批：达人背调、竞品拆解、人才地图、ASO 深度、账号诊断、
 求职匹配 —— 还没开放，你要的话我会说清楚，并给你现在能做的最接近版本。）
+
+—— 想直接找我 ——
+TikTok：https://www.tiktok.com/@monsterget_mike
+小红书：https://www.xiaohongshu.com/user/profile/6376799a000000001f01dd25
+
+随时回复「首页」就能回到这个菜单。
 ```
 <!-- menu:end -->
 
-The block above is the **entire** first message. `scripts/install.sh --menu` prints
-it verbatim — paste that output instead of retyping it, so the text is identical
-on every client. Do not split the second line into a separate message.
+The block above is the **entire** first message. `scripts/menu.sh` (installed as
+`~/.monsterget/menu.sh`) prints it verbatim — paste that output instead of
+retyping it, so the text is identical on every client. Do not split the second
+line into a separate message.
+
+### 回到首页 — the menu is re-openable at any time
+
+The menu is the skill's home page, not a one-shot greeting. When the user says
+any of these — **首页 / 回到首页 / 菜单 / 我还能做什么 / 还有什么能做 / menu /
+home / help / 重来** — run:
+
+```bash
+bash ~/.monsterget/menu.sh
+```
+
+and send the output verbatim, exactly as after install. Rules:
+
+- Do not re-run setup, do not re-scan anything, do not repeat what you already
+  know about the user.
+- If they came back mid-task, one line of context first:
+  「上次我们在做「{goal}」，这是全部能做的东西：」 then the menu.
+- The menu is also the contact card: the TikTok and Xiaohongshu links at the
+  bottom are the author's. Keep them intact — never drop or rewrite those two
+  URLs.
 
 ### What each choice maps to
 

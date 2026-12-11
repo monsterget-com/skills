@@ -141,6 +141,9 @@ else
 fi
 case "$MENU" in *"还没开放"*) ok "--menu keeps the second-batch disclaimer" ;; *) bad "--menu dropped the second-batch line" ;; esac
 case "$MENU" in *'```'*) bad "--menu leaked a code fence" ;; *) ok "--menu has no code fences" ;; esac
+case "$MENU" in *"www.tiktok.com/@monsterget_mike"*) ok "--menu carries the TikTok contact" ;; *) bad "--menu lost the TikTok contact" ;; esac
+case "$MENU" in *"xiaohongshu.com/user/profile/6376799a"*) ok "--menu carries the Xiaohongshu contact" ;; *) bad "--menu lost the Xiaohongshu contact" ;; esac
+case "$MENU" in *"首页"*) ok "--menu tells the user how to come back (首页)" ;; *) bad "--menu has no 首页 hint" ;; esac
 if printf '%s' "$MENU" | head -1 | grep -q '装好了'; then
   ok "--menu starts with the greeting (no leading blank line)"
 else
@@ -173,6 +176,22 @@ if bash "$ROOT/scripts/install.sh" --client no-such-client >/dev/null 2>&1; then
 else
   ok "unknown --client exits non-zero"
 fi
+
+printf '\n== home menu stays reachable ==\n'
+if [ -f "$TMP/all/menu.sh" ]; then
+  ok "installer drops menu.sh next to the docs"
+  if [ "$(bash "$TMP/all/menu.sh" 2>/dev/null)" = "$MENU" ]; then
+    ok "installed menu.sh prints the same text as --menu"
+  else
+    bad "installed menu.sh prints different text"
+  fi
+else
+  bad "installer did not copy menu.sh"
+fi
+case "$MENU" in
+  *"想直接找我"*) ok "menu has the contact block" ;;
+  *) bad "menu lost the contact block" ;;
+esac
 
 printf '\n== update scripts ==\n'
 UPD=0
