@@ -226,6 +226,12 @@ bash scripts/install.sh --list       # what each tier contains
 `freelance-lead-radar`), because they call the collectors. Per-skill installs
 still work; they just cost one extra round trip per dependency.
 
+**What you see right after a repo install:** no setup wall, no list of installed
+skills — a menu of 5 outcomes (抓平台数据 / 听用户在说什么 / 找选题拆爆款写内容 /
+接单找活 / 本地素材转文字). Pick one, give one input, and the AI shows only the
+setup that goal needs. Six second-batch skills are named once as "not open yet".
+Full copy and rules: [`ONBOARDING.md`](ONBOARDING.md).
+
 **No shell access** (web-only chat like ChatGPT in a browser)? Paste the contents of the chosen `skills/<skill>/SKILL.md` into your custom instructions — the AI will guide you through the steps manually.
 
 > **Migrating from the old single-skill layout** (`~/.monsterget/skill/`)? Move it once:

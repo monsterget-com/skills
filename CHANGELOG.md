@@ -4,6 +4,7 @@
 
 ### Added
 
+- `ONBOARDING.md` — repo-level first message. A repo install (`--all`, `--collectors`, several skills) now has its own value-first menu: 5 outcomes (抓数据 / 听用户在说什么 / 找选题写内容 / 接单 / 本地转文字), one input, just-in-time setup, and the six second-batch skills named once as not open. The installer copies it to `~/.monsterget/ONBOARDING.md`.
 - `docs/zh/install-flow.md` — 用户可见的安装与交互流程（5 张流程图）：安装引导、TikTok 采集完整交互、其他采集器首次交互、业务问题路由、未开放能力的拦截规则，以及一次会话最多问几次。
 - Router 降级：第二批 6 个未发布 skill（`creator-due-diligence` `competitor-teardown` `talent-map` `aso-pulse` `creator-growth-audit` `job-fit-coach`）在 `monsterget-business` 路由表与 `CATALOG.md` 中标记为 🚧，并新增规则：不执行、不假装、不静默替代，必须明说并给出最接近的已开放方案。
 - `scripts/selftest.sh` + `.github/workflows/ci.yml` — offline gate (21 checks) on ubuntu, macos and windows: shell syntax, manifest validation, install all 15 skills into a temp dir, assert the four-part docs and no `runs/` `tests/` `__pycache__` leakage, idempotent `--pointer`, valid `--json`, and non-zero exit on bad input.

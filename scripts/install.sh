@@ -30,7 +30,7 @@ TIER_ANALYSIS="app-reviews-analyst tiktok-trend-decoder"
 TIER_WRITER="mg-hook-scripter mg-content-planner mg-caption-writer"
 TIER_LOCAL="media-text-extractor"
 ALL_TIERS="collector business analysis writer local"
-DOCS="CATALOG.md DATA-STANDARDS.md"
+DOCS="CATALOG.md DATA-STANDARDS.md ONBOARDING.md"
 
 DEST="${MONSTERGET_HOME:-$HOME/.monsterget}/skills"
 DRY=0

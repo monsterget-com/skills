@@ -241,13 +241,20 @@ skill docs resolve after install. It never copies `runs/`, `__pycache__`, or
 4. Read the requested skill's `SKILL.md` (or `AGENTS.md` for non-Claude clients)
    and follow its flow.
 
-5. **Immediately run that skill's First-Run flow.** Install is the one moment
-   the user is listening. The skill's `AGENTS.md` contains the exact flow. If it
-   defines a **value-first onboarding** (e.g. `tiktok-collector`), start with the
-   value menu and show the setup only after the user chooses a goal. Otherwise
-   follow its setup guide (install extension → log in monsterget.com → log in the
-   target site when required; app-store reviews need no store login), the manual
-   confirmation step, and `choose-browser.sh`.
+5. **Immediately run the First-Run flow.** Install is the one moment the user
+   is listening, and the first message decides whether they stay. Pick the branch:
+
+   - **One named skill installed** → that skill's `AGENTS.md`. If it defines a
+     value-first onboarding (`tiktok-collector`), start with its value menu.
+     Otherwise follow its setup guide (extension → monsterget.com login → target
+     site login when required; app-store reviews need no store login), the manual
+     confirmation step, and `choose-browser.sh`.
+   - **The repo installed** (several skills, `--all`, `--collectors`) → read
+     `ONBOARDING.md` at the repo root and show the **5-outcome menu**
+     (抓数据 / 听用户在说什么 / 找选题写内容 / 接单 / 本地转文字). Never answer a
+     repo install with a list of installed skills, and never open with setup steps.
+   - Either way, mention the six second-batch skills **once, in one line**, as not
+     open yet — then continue with the chosen goal.
 
    **Never run detection scripts, scan the disk, or verify programmatically** —
    the user's manual confirmation is the only check.
