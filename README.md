@@ -125,7 +125,7 @@ After that, **every scrape is instant.** No more setup. Ever.
 | [🔥 tiktok-trend-decoder](skills/tiktok-trend-decoder/SKILL.md) | TikTok videos + comments CSV → strategy brief: follower-normalized outliers, hook formulas, 2 filmable variants, 1 pitfall (Python 3.10+) | CSV → brief |
 | [🖼️ media-text-extractor](skills/media-text-extractor/SKILL.md) | Local images + videos → text: OCR, speech-to-text, and burned-in captions, merged with timestamps (Python 3.10+) | file → text |
 
-**22 scrapers total**, all through the same Agent API (`scrapers_api` v4; the catalog version is a content fingerprint that auto-updates — currently `19144`; extension **1.8.0+**, **1.12.0+** for App Store / Google Play reviews). More platforms will be added as the platform exposes
+**22 scrapers total**, all through the same Agent API (`scrapers_api` v4; the catalog version is a content fingerprint that auto-updates — currently `68990`; extension **1.8.0+**, **1.12.0+** for App Store / Google Play reviews). More platforms will be added as the platform exposes
 them to the Agent API.
 
 ### 🧠 Business & Analysis Skills
@@ -204,20 +204,20 @@ Because the runtime lives in one shared location (`~/.monsterget/skills/`), **ev
 
 ### Or install a whole tier in one command
 
-Total shippable content is **≈730 KB**, so "install everything" is a real option:
+Total shippable content is **≈745 KB**, so "install everything" is a real option:
 
 ```bash
 git clone https://github.com/monsterget-com/skills && cd skills
 bash scripts/install.sh              # collectors only (default) — ~390 KB
-bash scripts/install.sh --all        # all 15 skills — ~730 KB
+bash scripts/install.sh --all        # all 15 skills — ~745 KB
 bash scripts/install.sh --list       # what each tier contains
 ```
 
 | Tier | Skills | Size | Default |
 |---|---|---:|---|
 | `collector` | tiktok, x, linkedin, upwork, app-reviews | ~390 KB | ✅ |
-| `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | 70 KB | |
-| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | ~170 KB | |
+| `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | ~82 KB | |
+| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | ~165 KB | |
 | `writer` | mg-hook-scripter, mg-content-planner, mg-caption-writer | ~20 KB | |
 | `local` | media-text-extractor (python 3.10+, optional ffmpeg) | ~90 KB | |
 

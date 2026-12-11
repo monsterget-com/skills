@@ -1,7 +1,7 @@
 {
   "version": "1.0.3",
   "skill": "1.0.3",
-  "scrapers_api": "19144",
+  "scrapers_api": "68990",
   "extension_recommended": "1.8.0",
   "extension_install_url": "https://monsterget.com/install",
   "changelog": "v1.0.3: 对齐声明式 Agent 目录（当前 fingerprint 19144，22 个爬虫）；目录新增 LinkedIn 岗位详情。"

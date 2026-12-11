@@ -121,7 +121,7 @@ AI 负责全部编排：
 | [⭐ app-reviews-collector](skills/app-reviews-collector/SKILL.md) | iOS App Store + Android Google Play 评论，多国家/多语言 | 2 |
 | [📊 app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | 评论 CSV → 评分/主题/趋势指标 + 单文件 HTML 报告（Python 3.10+） | CSV → 报告 |
 
-**共 22 个爬虫**，统一走 Agent API（`scrapers_api` v4；目录版本是内容指纹，自动更新，当前 `19144`；扩展 **1.8.0+**，App Store / Google Play 评论需 **1.12.0+**）。
+**共 22 个爬虫**，统一走 Agent API（`scrapers_api` v4；目录版本是内容指纹，自动更新，当前 `68990`；扩展 **1.8.0+**，App Store / Google Play 评论需 **1.12.0+**）。
 
 ### 🧠 业务与分析 Skill
 

@@ -3,10 +3,13 @@
   "updated": "2026-12-11",
   "runtime": "~/.monsterget/skills/<skill>",
   "docs_dest": "~/.monsterget/",
-  "docs": ["CATALOG.md", "DATA-STANDARDS.md"],
+  "docs": [
+    "CATALOG.md",
+    "DATA-STANDARDS.md"
+  ],
   "installer": "scripts/install.sh",
   "note": "size_kb is shipped content measured from a fresh clone (±5 KB from CRLF checkouts on Windows). runs/, __pycache__ and *.pyc are excluded.",
-  "total_kb": 730,
+  "total_kb": 745,
   "tiers": {
     "collector": {
       "summary": "Drive a real logged-in browser through the MonsterGet extension. Zero install deps.",
@@ -16,13 +19,15 @@
     "business": {
       "summary": "Route a business question to the right skill and analyse what the collectors return.",
       "default": false,
-      "size_kb": 70
+      "size_kb": 82
     },
     "analysis": {
       "summary": "Deterministic analysis over collector CSVs. Needs python 3.10+.",
-      "requires": ["python>=3.10"],
+      "requires": [
+        "python>=3.10"
+      ],
       "default": false,
-      "size_kb": 162
+      "size_kb": 165
     },
     "writer": {
       "summary": "Thin adapters that turn a strategy brief into hooks, a week plan, and captions.",
@@ -31,8 +36,15 @@
     },
     "local": {
       "summary": "Text from local images and videos. No collector, no browser.",
-      "requires": ["python>=3.10"],
-      "optional": ["ffmpeg", "rapidocr", "faster-whisper", "funasr"],
+      "requires": [
+        "python>=3.10"
+      ],
+      "optional": [
+        "ffmpeg",
+        "rapidocr",
+        "faster-whisper",
+        "funasr"
+      ],
       "default": false,
       "size_kb": 87
     }
@@ -44,7 +56,10 @@
       "size_kb": 134,
       "types": 7,
       "requires": [],
-      "runtime": ["bash", "browser-extension"],
+      "runtime": [
+        "bash",
+        "browser-extension"
+      ],
       "status": "stable"
     },
     {
@@ -53,7 +68,10 @@
       "size_kb": 58,
       "types": 7,
       "requires": [],
-      "runtime": ["bash", "browser-extension"],
+      "runtime": [
+        "bash",
+        "browser-extension"
+      ],
       "status": "stable"
     },
     {
@@ -62,7 +80,10 @@
       "size_kb": 78,
       "types": 5,
       "requires": [],
-      "runtime": ["bash", "browser-extension"],
+      "runtime": [
+        "bash",
+        "browser-extension"
+      ],
       "status": "stable"
     },
     {
@@ -71,7 +92,10 @@
       "size_kb": 49,
       "types": 1,
       "requires": [],
-      "runtime": ["bash", "browser-extension"],
+      "runtime": [
+        "bash",
+        "browser-extension"
+      ],
       "status": "stable"
     },
     {
@@ -80,72 +104,95 @@
       "size_kb": 71,
       "types": 2,
       "requires": [],
-      "runtime": ["bash", "browser-extension"],
+      "runtime": [
+        "bash",
+        "browser-extension"
+      ],
       "status": "stable"
     },
     {
       "name": "monsterget-business",
       "tier": "business",
-      "size_kb": 7,
+      "size_kb": 10,
       "requires": [],
       "status": "stable"
     },
     {
       "name": "monsterget-context",
       "tier": "business",
-      "size_kb": 6,
+      "size_kb": 9,
       "requires": [],
       "status": "stable"
     },
     {
       "name": "voc-miner",
       "tier": "business",
-      "size_kb": 38,
-      "requires": ["tiktok-collector", "x-collector", "app-reviews-collector"],
+      "size_kb": 41,
+      "requires": [
+        "tiktok-collector",
+        "x-collector",
+        "app-reviews-collector"
+      ],
       "status": "stable"
     },
     {
       "name": "freelance-lead-radar",
       "tier": "business",
-      "size_kb": 19,
-      "requires": ["upwork-collector"],
+      "size_kb": 22,
+      "requires": [
+        "upwork-collector"
+      ],
       "status": "stable"
     },
     {
       "name": "app-reviews-analyst",
       "tier": "analysis",
-      "size_kb": 51,
-      "requires": ["app-reviews-collector"],
-      "runtime": ["python>=3.10"],
+      "size_kb": 54,
+      "requires": [
+        "app-reviews-collector"
+      ],
+      "runtime": [
+        "python>=3.10"
+      ],
       "status": "stable"
     },
     {
       "name": "tiktok-trend-decoder",
       "tier": "analysis",
       "size_kb": 111,
-      "requires": ["tiktok-collector"],
-      "runtime": ["python>=3.10"],
+      "requires": [
+        "tiktok-collector"
+      ],
+      "runtime": [
+        "python>=3.10"
+      ],
       "status": "stable"
     },
     {
       "name": "mg-hook-scripter",
       "tier": "writer",
       "size_kb": 8,
-      "requires": ["tiktok-trend-decoder"],
+      "requires": [
+        "tiktok-trend-decoder"
+      ],
       "status": "stable"
     },
     {
       "name": "mg-content-planner",
       "tier": "writer",
       "size_kb": 7,
-      "requires": ["tiktok-trend-decoder"],
+      "requires": [
+        "tiktok-trend-decoder"
+      ],
       "status": "stable"
     },
     {
       "name": "mg-caption-writer",
       "tier": "writer",
       "size_kb": 7,
-      "requires": ["tiktok-trend-decoder"],
+      "requires": [
+        "tiktok-trend-decoder"
+      ],
       "status": "stable"
     },
     {
@@ -153,8 +200,15 @@
       "tier": "local",
       "size_kb": 87,
       "requires": [],
-      "runtime": ["python>=3.10"],
-      "optional": ["ffmpeg", "rapidocr", "faster-whisper", "funasr"],
+      "runtime": [
+        "python>=3.10"
+      ],
+      "optional": [
+        "ffmpeg",
+        "rapidocr",
+        "faster-whisper",
+        "funasr"
+      ],
       "status": "stable"
     }
   ],

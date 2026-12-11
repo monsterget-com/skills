@@ -107,7 +107,7 @@ MonsterGet はゲームを変えます：**収集はあなた自身のブラウ�
 | [⭐ app-reviews-collector](skills/app-reviews-collector/SKILL.md) | iOS App Store + Android Google Play レビュー、多国・多言語 | 2 |
 | [📊 app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | レビューCSV → 指標 + 単一HTMLレポート（Python 3.10+） | CSV → レポート |
 
-**合計 22 タイプ**、すべて Agent API（`scrapers_api` v4、カタログ版は内容フィンガープリントで自動更新・現在 `19144`、拡張 **1.8.0+**、App Store / Google Play レビューは **1.12.0+**）経由。
+**合計 22 タイプ**、すべて Agent API（`scrapers_api` v4、カタログ版は内容フィンガープリントで自動更新・現在 `68990`、拡張 **1.8.0+**、App Store / Google Play レビューは **1.12.0+**）経由。
 
 ## 🔧 インストール方法
 

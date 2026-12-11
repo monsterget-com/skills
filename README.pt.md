@@ -107,7 +107,7 @@ Depois disso, **cada extração é instantânea.** Nunca mais configure.
 | [⭐ app-reviews-collector](skills/app-reviews-collector/SKILL.md) | Avaliações iOS App Store + Android Google Play, multi-país/idioma | 2 |
 | [📊 app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | Análise de avaliações CSV → métricas + relatório HTML único (Python 3.10+) | CSV → relatório |
 
-**22 tipos no total**, todos via Agent API (`scrapers_api` v4; a versão do catálogo é uma impressão digital de conteúdo atualizada automaticamente — atualmente `19144`; extensão **1.8.0+**, **1.12.0+** para avaliações da App Store / Google Play).
+**22 tipos no total**, todos via Agent API (`scrapers_api` v4; a versão do catálogo é uma impressão digital de conteúdo atualizada automaticamente — atualmente `68990`; extensão **1.8.0+**, **1.12.0+** para avaliações da App Store / Google Play).
 
 ## 🔧 Como instalar
 
