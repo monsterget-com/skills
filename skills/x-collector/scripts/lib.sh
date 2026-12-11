@@ -239,25 +239,27 @@ _focus_browser() {
 # or a URL meant for the extension browser ends up in the wrong one.
 open_url() {
   local url="$1" opened=1
+  local -a profile_args=()
+  if [ -n "${MONSTERGET_PROFILE:-}" ]; then profile_args=("--profile-directory=$MONSTERGET_PROFILE"); fi
   case "$(detect_os)" in
     windows)
       if [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ]; then
         if [ -n "${MONSTERGET_BROWSER_ARGS:-}" ]; then
           # 本地测试覆盖：新 profile 的浏览器会常驻，必须后台启动，不能等它退出
           # shellcheck disable=SC2086
-          "$BROWSER_FULLPATH" $MONSTERGET_BROWSER_ARGS "$url" >/dev/null 2>&1 &
+          "$BROWSER_FULLPATH" $MONSTERGET_BROWSER_ARGS "${profile_args[@]}" "$url" >/dev/null 2>&1 &
           opened=0
         else
-          "$BROWSER_FULLPATH" "$url" >/dev/null 2>&1 && opened=0
+          "$BROWSER_FULLPATH" "${profile_args[@]}" "$url" >/dev/null 2>&1 && opened=0
         fi
       fi
       if [ "$opened" != 0 ] && [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1; then
         if [ -n "${MONSTERGET_BROWSER_ARGS:-}" ]; then
           # shellcheck disable=SC2086
-          "$BROWSER_EXE" $MONSTERGET_BROWSER_ARGS "$url" >/dev/null 2>&1 &
+          "$BROWSER_EXE" $MONSTERGET_BROWSER_ARGS "${profile_args[@]}" "$url" >/dev/null 2>&1 &
           opened=0
         else
-          "$BROWSER_EXE" "$url" >/dev/null 2>&1 && opened=0
+          "$BROWSER_EXE" "${profile_args[@]}" "$url" >/dev/null 2>&1 && opened=0
         fi
       fi
       if [ "$opened" != 0 ] && command -v cmd >/dev/null 2>&1; then
@@ -267,12 +269,12 @@ open_url() {
       return "$opened"
       ;;
     macos)
-      [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ] && "$BROWSER_FULLPATH" "$url" >/dev/null 2>&1 && return 0
+      [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ] && "$BROWSER_FULLPATH" "${profile_args[@]}" "$url" >/dev/null 2>&1 && return 0
       open "$url" >/dev/null 2>&1 && return 0
       return 1
       ;;
     linux)
-      [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1 && "$BROWSER_EXE" "$url" >/dev/null 2>&1 && return 0
+      [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1 && "$BROWSER_EXE" "${profile_args[@]}" "$url" >/dev/null 2>&1 && return 0
       command -v xdg-open >/dev/null 2>&1 && xdg-open "$url" >/dev/null 2>&1 && return 0
       return 1
       ;;
