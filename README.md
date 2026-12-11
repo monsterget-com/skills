@@ -204,20 +204,20 @@ Because the runtime lives in one shared location (`~/.monsterget/skills/`), **ev
 
 ### Or install a whole tier in one command
 
-Total shippable content is **≈745 KB**, so "install everything" is a real option:
+Total shippable content is **≈861 KB**, so "install everything" is a real option:
 
 ```bash
 git clone https://github.com/monsterget-com/skills && cd skills
 bash scripts/install.sh              # collectors only (default) — ~390 KB
-bash scripts/install.sh --all        # all 15 skills — ~745 KB
+bash scripts/install.sh --all        # all 15 skills — ~861 KB
 bash scripts/install.sh --list       # what each tier contains
 ```
 
 | Tier | Skills | Size | Default |
 |---|---|---:|---|
 | `collector` | tiktok, x, linkedin, upwork, app-reviews | ~390 KB | ✅ |
-| `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | ~82 KB | |
-| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | ~165 KB | |
+| `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | ~116 KB | |
+| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | ~191 KB | |
 | `writer` | mg-hook-scripter, mg-content-planner, mg-caption-writer | ~20 KB | |
 | `local` | media-text-extractor (python 3.10+, optional ffmpeg) | ~90 KB | |
 

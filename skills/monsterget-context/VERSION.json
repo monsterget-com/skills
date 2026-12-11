@@ -1,0 +1,5 @@
+{
+  "version": "2.0.0",
+  "skill": "2.0.0",
+  "changelog": "v2.0.0: 首个发布版：品牌/产品/ICP/语气/禁区上下文，写入 .agents/monsterget-context.md"
+}

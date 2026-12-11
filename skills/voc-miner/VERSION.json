@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "skill": "2.0.0",
+  "scrapers_api": "68990",
+  "extension_recommended": "1.12.0",
+  "extension_install_url": "https://monsterget.com/install",
+  "changelog": "v2.0.0: 首个发布版：TikTok/X 评论 + 应用商店评论 -> VOC 报告，定量统计 + 主题聚类 + 行动草案"
+}

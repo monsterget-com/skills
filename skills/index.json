@@ -9,17 +9,17 @@
   ],
   "installer": "scripts/install.sh",
   "note": "size_kb is shipped content measured from a fresh clone (±5 KB from CRLF checkouts on Windows). runs/, __pycache__ and *.pyc are excluded.",
-  "total_kb": 745,
+  "total_kb": 861,
   "tiers": {
     "collector": {
       "summary": "Drive a real logged-in browser through the MonsterGet extension. Zero install deps.",
       "default": true,
-      "size_kb": 390
+      "size_kb": 389
     },
     "business": {
       "summary": "Route a business question to the right skill and analyse what the collectors return.",
       "default": false,
-      "size_kb": 82
+      "size_kb": 116
     },
     "analysis": {
       "summary": "Deterministic analysis over collector CSVs. Needs python 3.10+.",
@@ -27,12 +27,12 @@
         "python>=3.10"
       ],
       "default": false,
-      "size_kb": 165
+      "size_kb": 191
     },
     "writer": {
       "summary": "Thin adapters that turn a strategy brief into hooks, a week plan, and captions.",
       "default": false,
-      "size_kb": 22
+      "size_kb": 46
     },
     "local": {
       "summary": "Text from local images and videos. No collector, no browser.",
@@ -46,7 +46,7 @@
         "funasr"
       ],
       "default": false,
-      "size_kb": 87
+      "size_kb": 119
     }
   },
   "skills": [
@@ -65,7 +65,7 @@
     {
       "name": "x-collector",
       "tier": "collector",
-      "size_kb": 58,
+      "size_kb": 57,
       "types": 7,
       "requires": [],
       "runtime": [
@@ -113,21 +113,21 @@
     {
       "name": "monsterget-business",
       "tier": "business",
-      "size_kb": 10,
+      "size_kb": 18,
       "requires": [],
       "status": "stable"
     },
     {
       "name": "monsterget-context",
       "tier": "business",
-      "size_kb": 9,
+      "size_kb": 17,
       "requires": [],
       "status": "stable"
     },
     {
       "name": "voc-miner",
       "tier": "business",
-      "size_kb": 41,
+      "size_kb": 50,
       "requires": [
         "tiktok-collector",
         "x-collector",
@@ -138,7 +138,7 @@
     {
       "name": "freelance-lead-radar",
       "tier": "business",
-      "size_kb": 22,
+      "size_kb": 31,
       "requires": [
         "upwork-collector"
       ],
@@ -147,7 +147,7 @@
     {
       "name": "app-reviews-analyst",
       "tier": "analysis",
-      "size_kb": 54,
+      "size_kb": 62,
       "requires": [
         "app-reviews-collector"
       ],
@@ -159,7 +159,7 @@
     {
       "name": "tiktok-trend-decoder",
       "tier": "analysis",
-      "size_kb": 111,
+      "size_kb": 129,
       "requires": [
         "tiktok-collector"
       ],
@@ -171,7 +171,7 @@
     {
       "name": "mg-hook-scripter",
       "tier": "writer",
-      "size_kb": 8,
+      "size_kb": 16,
       "requires": [
         "tiktok-trend-decoder"
       ],
@@ -180,7 +180,7 @@
     {
       "name": "mg-content-planner",
       "tier": "writer",
-      "size_kb": 7,
+      "size_kb": 15,
       "requires": [
         "tiktok-trend-decoder"
       ],
@@ -189,7 +189,7 @@
     {
       "name": "mg-caption-writer",
       "tier": "writer",
-      "size_kb": 7,
+      "size_kb": 15,
       "requires": [
         "tiktok-trend-decoder"
       ],
@@ -198,7 +198,7 @@
     {
       "name": "media-text-extractor",
       "tier": "local",
-      "size_kb": 87,
+      "size_kb": 119,
       "requires": [],
       "runtime": [
         "python>=3.10"
