@@ -41,17 +41,31 @@ closest to the user's **decision**, not the data source.
 | User intent | Primary skill |
 |---|---|
 | 用户抱怨 / 差评 / 产品需求 / 评论分析 / VOC / voice of customer / churn reasons | `voc-miner` |
-| 达人 / 网红 / 合作 / 带货 / 背调 / influencer vetting / creator sourcing | `creator-due-diligence` |
-| 竞品 / 对标 / 内容策略 / 爆款 / competitor content / outlier | `competitor-teardown` |
+| 达人 / 网红 / 合作 / 带货 / 背调 / influencer vetting / creator sourcing | `creator-due-diligence` 🚧 |
+| 竞品 / 对标 / 内容策略 / 爆款 / competitor content / outlier | `competitor-teardown` 🚧 |
 | 垂类什么在起量 / 爆款解码 / 钩子拆解 / what is working on TikTok / hook teardown | `tiktok-trend-decoder` |
 | 写钩子 / 前 3 秒 / script a hook | `mg-hook-scripter` |
 | 一周计划 / 这周发什么 / plan a week | `mg-content-planner` |
 | 文案 / caption / hashtag / 发布设置 | `mg-caption-writer` |
-| 招聘 / 人才地图 / 目标公司 / HR / talent map / org chart | `talent-map` |
-| App 评论 / ASO / 评分 / 版本回归 / app review analysis | `aso-pulse` |
+| 招聘 / 人才地图 / 目标公司 / HR / talent map / org chart | `talent-map` 🚧 |
+| App 评论 / ASO / 评分 / 版本回归 / app review analysis | `aso-pulse` 🚧（评论分析用 `app-reviews-analyst`） |
 | Upwork / 接单 / 自由职业 / proposal / freelance leads | `freelance-lead-radar` |
-| 我的账号 / 涨粉 / 诊断 / my account audit | `creator-growth-audit` |
-| 求职 / 面试 / 岗位匹配 / job fit / interview prep | `job-fit-coach` |
+| 我的账号 / 涨粉 / 诊断 / my account audit | `creator-growth-audit` 🚧 |
+| 求职 / 面试 / 岗位匹配 / job fit / interview prep | `job-fit-coach` 🚧 |
+
+🚧 = **not shipped yet** (second batch). If the user's request maps to one
+of these, do **not** pretend to run it and do **not** silently swap in something
+else. Say it plainly, then offer the closest thing that is shipped:
+
+```text
+「{request}」需要 {skill}，这个能力还没开放。
+现在能做到的是：{shipped alternative + what it gives}。
+要我先用这个做一版吗？
+```
+
+Shipped alternatives worth offering: `voc-miner` (complaints / needs),
+`app-reviews-analyst` (store ratings + themes), `tiktok-trend-decoder`
+(what is working in a niche), `freelance-lead-radar` (Upwork only, no LinkedIn).
 
 ## Step 2 — Ask only if ambiguous
 

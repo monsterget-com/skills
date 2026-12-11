@@ -31,12 +31,18 @@ The user asks a business question that needs public data research: VOC, 评论�
 5. **Hand off** — name the skill in plain language, then follow that skill's
    output format and quality gates.
 
-## Skills it routes to
+## Skills it routes to — shipped today
 
 `voc-miner` · `tiktok-trend-decoder` · `mg-hook-scripter` · `mg-content-planner` ·
-`mg-caption-writer` · `freelance-lead-radar` · plus the wider MonsterGet catalog
-(`creator-due-diligence`, `competitor-teardown`, `talent-map`, `aso-pulse`,
-`creator-growth-audit`, `job-fit-coach`).
+`mg-caption-writer` · `freelance-lead-radar` · `app-reviews-analyst` ·
+`monsterget-context`.
+
+**Second batch — not shipped (🚧):** `creator-due-diligence`,
+`competitor-teardown`, `talent-map`, `aso-pulse`, `creator-growth-audit`,
+`job-fit-coach`. If a request maps to one of these, say it is not available yet
+and offer the closest shipped alternative (`voc-miner`, `app-reviews-analyst`,
+`tiktok-trend-decoder`, `freelance-lead-radar`). Never pretend to run it and
+never substitute silently.
 
 ## Output contract
 

@@ -106,13 +106,13 @@ bash scripts/install.sh --list       # 看每层内容和真实体积
 | 一周计划 / 这周发什么 / 排期 | `mg-content-planner` |
 | 文案 / caption / hashtag / 发布设置 | `mg-caption-writer` |
 | 图片转文字 / 截图 OCR / 视频转文字稿 / 提取画面字幕 | `media-text-extractor` |
-| 达人 / 网红 / 合作 / 带货 / 背调 | `creator-due-diligence` |
-| 竞品 / 对标 / 内容策略 / 爆款 | `competitor-teardown` |
-| 招聘 / 人才地图 / 目标公司 / HR | `talent-map` |
+| 达人 / 网红 / 合作 / 带货 / 背调 | `creator-due-diligence` 🚧 第二批 |
+| 竞品 / 对标 / 内容策略 / 爆款 | `competitor-teardown` 🚧 第二批 |
+| 招聘 / 人才地图 / 目标公司 / HR | `talent-map` 🚧 第二批 |
 | ASO 评分 / 版本回归（完整版） | `aso-pulse`（第二批） |
 | Upwork / 接单 / 自由职业 / proposal | `freelance-lead-radar` |
-| 我的账号 / 涨粉 / 诊断 | `creator-growth-audit` |
-| 求职 / 面试 / 岗位匹配 | `job-fit-coach` |
+| 我的账号 / 涨粉 / 诊断 | `creator-growth-audit` 🚧 第二批 |
+| 求职 / 面试 / 岗位匹配 | `job-fit-coach` 🚧 第二批 |
 | 不确定 | 问 1–2 个问题，再选 |
 
 ## 6. 安装方式
