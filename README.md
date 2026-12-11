@@ -204,22 +204,22 @@ Because the runtime lives in one shared location (`~/.monsterget/skills/`), **ev
 
 ### Or install a whole tier in one command
 
-Total shippable content is **761 KB**, so "install everything" is a real option:
+Total shippable content is **≈730 KB**, so "install everything" is a real option:
 
 ```bash
 git clone https://github.com/monsterget-com/skills && cd skills
-bash scripts/install.sh              # collectors only (default) — 387 KB
-bash scripts/install.sh --all        # all 15 skills — 761 KB
+bash scripts/install.sh              # collectors only (default) — ~390 KB
+bash scripts/install.sh --all        # all 15 skills — ~730 KB
 bash scripts/install.sh --list       # what each tier contains
 ```
 
 | Tier | Skills | Size | Default |
 |---|---|---:|---|
-| `collector` | tiktok, x, linkedin, upwork, app-reviews | 387 KB | ✅ |
+| `collector` | tiktok, x, linkedin, upwork, app-reviews | ~390 KB | ✅ |
 | `business` | monsterget-business, monsterget-context, voc-miner, freelance-lead-radar | 70 KB | |
-| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | 172 KB | |
-| `writer` | mg-hook-scripter, mg-content-planner, mg-caption-writer | 21 KB | |
-| `local` | media-text-extractor (python 3.10+, optional ffmpeg) | 111 KB | |
+| `analysis` | app-reviews-analyst, tiktok-trend-decoder (python 3.10+) | ~170 KB | |
+| `writer` | mg-hook-scripter, mg-content-planner, mg-caption-writer | ~20 KB | |
+| `local` | media-text-extractor (python 3.10+, optional ffmpeg) | ~90 KB | |
 
 `--all` is the right choice if you plan to use business skills (`voc-miner`,
 `freelance-lead-radar`), because they call the collectors. Per-skill installs

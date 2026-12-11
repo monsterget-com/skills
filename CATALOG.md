@@ -31,22 +31,22 @@ items it analyzed, from which sources, in which date range, and why that is enou
 
 ### 一次性装整层（`scripts/install.sh`）
 
-整个仓可安装内容只有 **761 KB**，所以"整层安装"是合理选项，不必逐个装：
+整个仓可安装内容只有 **≈730 KB**，所以"整层安装"是合理选项，不必逐个装：
 
 ```bash
-bash scripts/install.sh              # 仅 collector 层（默认）— 387 KB
-bash scripts/install.sh --all        # 全部 15 个 skill — 761 KB
+bash scripts/install.sh              # 仅 collector 层（默认）— ~390 KB
+bash scripts/install.sh --all        # 全部 15 个 skill — ~730 KB
 bash scripts/install.sh --tier business --tier analysis
 bash scripts/install.sh --list       # 看每层内容和真实体积
 ```
 
 | Tier | 包含 | 体积 | 运行时依赖 |
 |---|---|---:|---|
-| `collector`（默认） | tiktok / x / linkedin / upwork / app-reviews | 387 KB | bash + 浏览器扩展 |
+| `collector`（默认） | tiktok / x / linkedin / upwork / app-reviews | ~390 KB | bash + 浏览器扩展 |
 | `business` | monsterget-business / monsterget-context / voc-miner / freelance-lead-radar | 70 KB | 对应 collector |
-| `analysis` | app-reviews-analyst / tiktok-trend-decoder | 172 KB | Python 3.10+ + collector CSV |
-| `writer` | mg-hook-scripter / mg-content-planner / mg-caption-writer | 21 KB | strategy-brief.json |
-| `local` | media-text-extractor | 111 KB | Python 3.10+；ffmpeg/OCR/ASR 可选 |
+| `analysis` | app-reviews-analyst / tiktok-trend-decoder | ~170 KB | Python 3.10+ + collector CSV |
+| `writer` | mg-hook-scripter / mg-content-planner / mg-caption-writer | ~20 KB | strategy-brief.json |
+| `local` | media-text-extractor | ~90 KB | Python 3.10+；ffmpeg/OCR/ASR 可选 |
 
 机器可读清单在 `skills/index.json`（每层的依赖、体积、status）；`scripts/validate-skills.py` 会在清单与实际目录不一致时报错。安装器同时把 `CATALOG.md` 和 `DATA-STANDARDS.md` 复制到 `~/.monsterget/`，这样 skill 文档里的 `../../DATA-STANDARDS.md` 引用才不会悬空。
 

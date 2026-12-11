@@ -114,12 +114,12 @@ Say in your chat:
 
 ### Tiered install — `scripts/install.sh` (no agent needed)
 
-The whole repo is ~0.76 MB of shippable content, so installing a whole tier is
+The whole repo is ~0.73 MB of shippable content, so installing a whole tier is
 cheap. A bare run installs the **5 collectors only**; nothing else is copied:
 
 ```bash
-bash scripts/install.sh                    # collectors (default) — 387 KB
-bash scripts/install.sh --all              # every shipped skill — 761 KB
+bash scripts/install.sh                    # collectors (default) — ~390 KB
+bash scripts/install.sh --all              # every shipped skill — ~730 KB
 bash scripts/install.sh --tier business    # one tier (repeatable)
 bash scripts/install.sh --skill voc-miner  # one skill (repeatable)
 bash scripts/install.sh --list             # tiers, real sizes, runtime deps
