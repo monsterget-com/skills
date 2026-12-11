@@ -78,6 +78,32 @@ Business skills were merged from the `v2` preview into `main` on 2026-11-27. The
 `ONBOARDING.md` is the standalone fallback when the `monsterget` front door is not
 installed.
 
+## What stays out of the public repo
+
+This is a shared, user-facing project: only files a user (or their AI client)
+needs belong in git. Maintainer-only material lives in `local/` (gitignored) and
+in `.git/info/exclude` (machine-local, never committed).
+
+| Path | Why it is not committed |
+|---|---|
+| `local/` | internal plans, research, dev harnesses (`local/scripts/run_agent_matrix.py`) |
+| `skills/*/tests/` | local-only test suites, excluded via `.git/info/exclude`; not installed |
+| `runs/`, `skills/*/runs/` | generated analysis output (CSV/JSON/HTML are user data, not repo content) |
+| `clawhub-upload/`, `agent/`, `.agents/`, `.claude/`, `skills-lock.json` | local install/upload artifacts |
+| `skills/viral-probe/` | unpublished — no `SKILL.md` yet, so it cannot be installed |
+
+Keep in the repo: `README.md` (all languages), `docs/`, `CATALOG.md`,
+`DATA-STANDARDS.md`, `MIGRATION.md`, `AGENTS.md`, `LICENSE`, `scripts/install.sh`,
+`scripts/resolve-runtime.sh`, `scripts/validate-skills.py`, `skills/index.json`,
+and the 15 shipped `skills/<name>/` folders.
+
+Before pushing, run both gates:
+
+```bash
+python scripts/validate-skills.py
+bash scripts/install.sh --dry-run
+```
+
 ## Installing a skill
 
 Say in your chat:
