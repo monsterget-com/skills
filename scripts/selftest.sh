@@ -165,6 +165,12 @@ else
   bad "--menu does not start with the greeting"
 fi
 
+case "$(cat "$ROOT/ONBOARDING.md")" in
+  *"TikTok（7 类）"*"X（7 类）"*"LinkedIn（5 类）"*"Upwork（1 类）"*"应用商店（2 类）"*)
+    ok "onboarding has all five platform blocks" ;;
+  *) bad "onboarding lost a platform block" ;;
+esac
+
 PROJ="$TMP/proj"
 mkdir -p "$PROJ"
 bash "$ROOT/scripts/install.sh" --collectors --dest "$TMP/cli/skills" --client claude --client-dir "$PROJ" >/dev/null 2>&1

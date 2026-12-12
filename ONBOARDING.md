@@ -149,30 +149,103 @@ Do not skip beat 1: the user cannot ask for something they do not know exists.
 
 ### Choice 1 — 抓平台数据
 
-Ask which platform in one line, and show that platform's shapes:
+Same three beats, applied per platform: **platform picker → that platform's
+shapes → one input**. Never ask for a keyword before showing what the platform
+can produce.
+
+#### Beat 1 — the picker (one short message)
 
 ```text
-想抓哪个平台？TikTok / X / LinkedIn / Upwork / 应用商店。
+想抓哪个平台？（回数字或名字都行）
 
-以 TikTok 为例，能抓这 7 类：视频搜索、达人搜索、标签内容、账号全部视频、
-账号主页资料、视频评论、视频详情。
-直接抄一句就能开始：
+1. TikTok —— 视频、达人、标签、评论、视频详情
+2. X —— 搜索、账号、推文、评论、你自己的信息流
+3. LinkedIn —— 个人档案、相似用户、岗位、人员
+4. Upwork —— 岗位搜索
+5. 应用商店 —— App Store / Google Play 评论（不用登录）
+```
+
+Rules:
+
+- If the user already named a platform ("抓 tk 数据"), **skip the picker** and go
+  straight to that platform's beats 2–3.
+- If they ask for two platforms at once, run **one** first and say why:
+  「免费档一次只跑一个，我先做 TikTok，好了接着做 X」.
+- Switching platforms later is not a restart: show the other platform's beat 2.
+
+#### Beat 2 — that platform's shapes (show only the chosen one)
+
+**TikTok（7 类）**
+
+```text
+TikTok 能抓这 7 类：视频搜索、达人搜索、标签内容、账号全部视频、账号主页资料、
+视频评论、视频详情。
+
+抄一句就能开始：
 - 抓 air fryer 的视频 50 条
 - 抓 @xxx 这个账号最近发的视频
 - 抓 #espresso 最近的内容
-- 这条视频的评论都抓一下：<链接>
+- 这条视频的评论都抓一下：<视频链接>
 ```
 
-Platform-specific shapes the agent must be able to state on demand
-(full table: `docs/zh/capabilities.md`):
+**X（7 类）**
 
-| Platform | Shapes | Typical input |
-|---|---|---|
-| TikTok | 视频搜索 / 达人搜索 / 标签 / 账号视频 / 主页资料 / 评论 / 详情 | 关键词、标签、账号、视频链接 |
-| X | 搜索 / 用户搜索 / 账号资料 / 账号推文 / 推文详情 / 推文评论 / 首页信息流 | 关键词、账号、推文链接 |
-| LinkedIn | 完整档案 / 相似用户 / 岗位详情 / 岗位搜索 / 人员搜索 | 主页链接、岗位链接、搜索链接 |
-| Upwork | 岗位搜索（单页 / 多页 / 翻到底） | 搜索链接 + 页数 |
-| 应用商店 | App Store 评论 / Google Play 评论 | App 链接 + 国家或语言 |
+```text
+X 能抓这 7 类：搜索结果（热门/最新）、用户搜索、账号资料、账号推文、推文详情、
+推文评论（最多 1000 条）、你自己首页的信息流。
+
+抄一句就能开始：
+- 搜 "ai tool" 最近的推文 50 条
+- 抓 @xxx 这个账号的推文
+- 这条推文的评论都抓一下：<推文链接>
+- 看看我首页信息流最近 50 条
+```
+
+**LinkedIn（5 类）**
+
+```text
+LinkedIn 能抓这 5 类：完整档案（头衔 + 完整 About）、相似用户推荐、岗位详情、
+岗位搜索、人员搜索。
+
+抄一句就能开始：
+- 抓这个人的完整档案：<主页链接>
+- 这个岗位的详情：<岗位链接>
+- 搜美国地区做 "data analyst" 的人，先来 10 个
+```
+
+**Upwork（1 类）**
+
+```text
+Upwork 只有 1 类：岗位搜索。可以只抓第一页、抓指定页数、或者一直翻到底。
+
+抄一句就能开始：
+- 抓这个搜索的前 3 页：<搜索链接>
+- 找 "Amazon" 相关的岗位 10 个
+```
+
+**应用商店（2 类）**
+
+```text
+应用商店能抓 2 类：App Store 评论（可按国家）、Google Play 评论（可按语言）。
+评论是公开数据，不需要登录商店。
+
+抄一句就能开始：
+- 抓这个 App 中国区的 500 条评论：<App Store 链接>
+- 抓这个包最近的 300 条评论：<Google Play 链接>
+```
+
+#### Beat 3 — one input
+
+```text
+只需要 1 个信息：{该平台需要的那个}。
+没有的话回复「你推荐」，我先用行业默认词。
+```
+
+The one input per platform: TikTok = 关键词 / 标签 / 账号 / 视频链接 ·
+X = 关键词 / 账号 / 推文链接 · LinkedIn = 主页链接 / 岗位链接 / 搜索关键词 ·
+Upwork = 搜索链接 · 应用商店 = App 链接。
+
+Full per-type table (input → output → count range): `docs/zh/capabilities.md`.
 
 ### Choice 2 — 听用户在说什么
 
