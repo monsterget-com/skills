@@ -12,14 +12,15 @@ __pycache__/
 runs/
 skills/*/runs/
 
+# Collector raw output + pilot scratch (user data, re-downloadable)
+skills/*/raw/
+skills/*/.pilot/
+
 # Sync bookkeeping
 .sync-state.json
 
 # Local docs (personal research, not for git)
 local/
-
-# ClawHub uploads (local scraping artifacts, not for git)
-clawhub-upload/
 
 # npx skills install artifacts (user-only, not for the public repo)
 .agents/

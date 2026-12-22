@@ -58,7 +58,7 @@ else
     "$PY" "$ROOT/scripts/validate-skills.py" 2>&1 | sed 's/^/      /'
   fi
   if "$PY" "$ROOT/scripts/check-capabilities.py" >/dev/null 2>&1; then
-    ok "capability table matches the manifest (22 scrapers)"
+    ok "capability table matches the manifest (26 scrapers)"
   else
     bad "check-capabilities.py"
     "$PY" "$ROOT/scripts/check-capabilities.py" 2>&1 | sed 's/^/      /'
@@ -166,7 +166,7 @@ else
 fi
 
 case "$(cat "$ROOT/ONBOARDING.md")" in
-  *"TikTok（7 类）"*"X（7 类）"*"LinkedIn（5 类）"*"Upwork（1 类）"*"应用商店（2 类）"*)
+  *"TikTok（11 类）"*"X（7 类）"*"LinkedIn（5 类）"*"Upwork（1 类）"*"应用商店（2 类）"*)
     ok "onboarding has all five platform blocks" ;;
   *) bad "onboarding lost a platform block" ;;
 esac

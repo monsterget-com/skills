@@ -27,7 +27,7 @@ Do not open with setup steps. Only after the user picks do you show the mini pla
 
 ## When to use
 
-The user asks for TikTok data: videos about X, creators doing X, videos under #tag, all videos by @creator, or creator profile stats — for research, marketing, or content monitoring.
+The user asks for TikTok data: videos about X, creators doing X, videos under #tag, all videos by @creator, creator profile stats, TikTok Shop products/product details, or TikTok Shop store/store product lists — for research, marketing, product selection, or content monitoring.
 
 ## How it works
 
@@ -140,11 +140,16 @@ bash ~/.monsterget/skills/tiktok-collector/scripts/run-scrape.sh <pagePath> <par
 | several profiles | `/tiktok-profile` | `usernames` | `mike,jenifer,tiktok` |
 | comments on a video | `/tiktok-comments` | `value` | video URL |
 | details of a video | `/tiktok-video-detail` | `value` / `values` | video URL(s) |
+| TikTok Shop product list | `/tiktok-shop-search` | `value` | shop search/category/home/deals/coupon URL |
+| TikTok Shop product details | `/tiktok-shop-product` | `values` | PDP URL(s), comma-separated, up to 50 |
+| TikTok Shop store details | `/tiktok-shop-store` | `values` | store URL(s), comma-separated, up to 50 |
+| TikTok Shop store products | `/tiktok-shop-store-products` | `values` | store URL(s), up to 50; `count` per store |
 
 Default counts: video search 50, creator search 30, tag 30, user videos 50,
-comments 50, video detail 20. Max: 300 (comments 200, video detail 50).
+comments 50, video detail 20, TikTok Shop product list 200, TikTok Shop store products 200 (per store). Max: 300 (comments 500, video detail 50, TikTok Shop product list 1000, TikTok Shop store products 1000 per store; product/store batches up to 50 URLs).
 Comments support `include_replies=0|1`, `max_replies=N`; video detail supports
 `export_video=0|1`, `export_cover=0|1`, `export_audio=0|1`.
+TikTok Shop inputs must be `shop.tiktok.com` URLs of the matching kind (`/pdp/` for product, `/store/` for store/store-products, list URL for search). TikTok Shop 商品评论 is devOnly and not available.
 
 The script generates the taskId, opens the browser (fire-and-forget), verifies the process started, polls until ready (default 20 minutes; set `MONSTERGET_POLL_TIMEOUT=1800` for long batches), and downloads with HTTP/file verification. It never waits for the user.
 
@@ -168,7 +173,7 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, or the tab was closed | Run the failure checklist in `SKILL.md` (`### 3. On failure — user checklist`) — the user checks each in the browser by hand |
+| `not_found` / `timeout` | Extension missing, not logged in, the tab was closed, or the URL opened in the wrong browser (Safari/system default) | Run the failure checklist in `SKILL.md` (`### 3. On failure — user checklist`) — the user checks each in the browser by hand |
 | `platform_reachable: false` | monsterget.com unreachable | Ask user to check the URL manually |
 | `browser did not start` | Launch command failed | Ask user to open the URL manually in the extension browser |
 | Not ready within the poll window | Extension missing / not logged in / tab closed / still queued | Keep the tab open until `ready`; the extension auto-closes after completion |
@@ -184,7 +189,11 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 | 标签（不带 #） | 该标签下的视频 + 互动数据 | 1–300（默认 30） |
 | 账号 | 这个账号发过的全部视频 + 每条互动率 | 1–300（默认 50） |
 | 账号（可一次 50 个） | 主页资料：粉丝、简介、认证 | 每个 1 条 |
-| 视频链接 | 全部评论（可选含回复 / 每条最多几条回复） | 1–200（默认 50） |
+| 视频链接 | 全部评论（可选含回复 / 每条最多几条回复） | 1–500（默认 50） |
 | 视频链接（可一次 50 条） | 视频详情，可选下载封面 / 音频 / 视频 | 每条 1 条 |
+| TikTok Shop 商品列表链接 | 商品列表：商品 ID、标题、现价/原价、折扣、评分、销量、店铺名、标签、主图、链接 | 1–1000（默认 200） |
+| TikTok Shop 商品详情链接（可一次 50 条） | 商品详情：标题、价格、配送、评分、评价数、销量、颜色、尺码、规格、店铺、品牌、类目、多图、描述 | 每条 1 条 |
+| TikTok Shop 店铺链接（可一次 50 个） | 店铺详情：粉丝数、销量、视频数、在售商品数、评价数、评分、公开电话/邮箱/地址/经营主体、简介 | 每个 1 条 |
+| TikTok Shop 店铺链接（可一次 50 个） | 店铺商品列表：商品、价格/折扣、评分、评价数、销量、标签、链接 | 每店 1–1000（默认 200） |
 
 先给这张表，再给 3–4 条可抄的句子，最后只问 1 个输入。不要一上来就问关键词。

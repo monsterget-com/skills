@@ -1,13 +1,14 @@
 ---
 name: monsterget-tiktok-collector
 description: >-
-  Collect TikTok data (videos, creators, hashtags, profiles) through the
-  user's own real browser — anti-blocking, zero-setup, permanently free.
-  Requires the free MonsterGet browser extension (one-time install), then
-  the AI orchestrates repeatable collections. Supports video search,
-  creator discovery, hashtag collection, and bulk profile export to CSV.
-  Use whenever the user asks for TikTok data or social media research.
-  Works with Claude Code, Codex, Cursor, Windsurf, Cline, ChatGPT.
+  Collect TikTok data (videos, creators, hashtags, profiles, comments, details,
+  and TikTok Shop products/stores) through the user's own real browser —
+  anti-blocking, zero-setup, permanently free. Requires the free MonsterGet
+  browser extension (one-time install), then the AI orchestrates repeatable
+  collections. Supports video search, creator discovery, hashtag collection,
+  bulk profile export, and TikTok Shop product/store exports to CSV. Use
+  whenever the user asks for TikTok or TikTok Shop data or social media
+  research. Works with Claude Code, Codex, Cursor, Windsurf, Cline, ChatGPT.
 ---
 
 # TikTok Collector
@@ -255,7 +256,7 @@ conditions.
 
 ## Scrape types — auto-discovered once per session
 
-**Fetch the live scrapers list at session start.** This is the single source of truth — the AI uses it to map the user's request to the correct `pagePath` + `param` + `countMax`. New platforms (LinkedIn, etc.) are automatically available the moment they are added server-side; no SKILL.md update needed.
+**Fetch the live scrapers list at session start.** This is the single source of truth — the AI uses it to map the user's request to the correct `pagePath` + `param` + `countMax`. New platforms (LinkedIn, TikTok Shop, etc.) are automatically available the moment they are added server-side; no SKILL.md update needed.
 
 ```bash
 SCRAPERS="$(curl -s "$BASE_URL/api/agent/scrapers")"
@@ -391,6 +392,27 @@ bash "$SCRIPTS/run-scrape.sh" /tiktok-comments value "https://www.tiktok.com/@us
 bash "$SCRIPTS/run-scrape.sh" /tiktok-video-detail values "url1,url2" 20 export_video=0
 ```
 
+#### TikTok Shop（商品 / 店铺）
+
+| Intent | `pagePath` | `param` | `value` example | 默认/上限 |
+|---|---|---|---|---|
+| 商品列表（搜索/分类/首页/活动/优惠券页） | `/tiktok-shop-search` | `value` | `https://shop.tiktok.com/us/s?q=men+clothing` | 200 / 1000 |
+| 单个/批量商品详情（≤50 条） | `/tiktok-shop-product` | `values`（多条逗号分隔）或 `value` | 商品 PDP 链接 | 每条 1 |
+| 单个/批量店铺详情（≤50 个） | `/tiktok-shop-store` | `values` 或 `value` | 店铺页链接 | 每个 1 |
+| 单个/批量店铺商品列表（≤50 个） | `/tiktok-shop-store-products` | `values` 或 `value` + `count` | 店铺页链接 | 每店 200 / 1000 |
+
+```bash
+bash "$SCRIPTS/run-scrape.sh" /tiktok-shop-search value "https://shop.tiktok.com/us/s?q=men+clothing" 200
+bash "$SCRIPTS/run-scrape.sh" /tiktok-shop-product values "https://shop.tiktok.com/us/pdp/xxx/1732675501395579262" 1
+bash "$SCRIPTS/run-scrape.sh" /tiktok-shop-store values "https://shop.tiktok.com/us/store/xxx/7494191076957587082" 1
+bash "$SCRIPTS/run-scrape.sh" /tiktok-shop-store-products values "https://shop.tiktok.com/us/store/xxx/7494191076957587082" 200
+```
+
+- 只接受 `shop.tiktok.com` 对应页面链接（商品列表 / `/pdp/` / `/store/`）；批量商品详情、店铺、店铺商品各最多 50 条链接，按商品 ID / 店铺 ID 去重。
+- 商品详情批量按每个商品 1 行；店铺详情每个店铺 1 行；店铺商品列表的 `count` 是**每家店**的条数（默认 200，最大 1000）。
+- 商品详情支持 DOM 提取标题/价格/规格/多图/描述；店铺/店铺商品走 API 响应，需要 **最新版扩展** 和已登录 TikTok Shop 的浏览器会话。
+- TikTok Shop 商品评论（`tiktok_shop_reviews`）目前 **devOnly 未开放**，不要向用户承诺可抓评论。
+
 #### 用户要“下载视频 / 封面 / 音频”时
 
 `tiktok_video_detail` 支持把原始文件下载到**用户自己的浏览器下载目录**（不是 CSV，也不是 AI 的服务器）：
@@ -456,9 +478,9 @@ The choice persists across sessions, so ask at most once per machine. Never re-a
 
 ### 3. On failure — user checklist
 
-If the scrape fails (status `not_found`, `timeout`, or the browser never opened), **do not re-run the script** — instead, prompt the user to check the three conditions:
+If the scrape fails (status `not_found`, `timeout`, or the browser never opened), **do not re-run the script** — instead, prompt the user to check the four conditions:
 
-> 抓取失败了，请确认以下 3 项（都在 **{browser}** 里）：
+> 抓取失败了，请确认以下 4 项（都在 **{browser}** 里）：
 >
 > ① **安装了 MonsterGet 扩展吗？**
 >    → 打开 https://monsterget.com/install 安装
@@ -469,7 +491,28 @@ If the scrape fails (status `not_found`, `timeout`, or the browser never opened)
 > ③ **在同一个浏览器登录了 [tiktok.com](https://tiktok.com) 且能正常访问吗？**
 >    → 打开 https://www.tiktok.com 确认
 >
+> ④ **页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）**
+>    → 如果不是，把地址复制到 **{browser}** 里重新打开
+>
 > 全部确认后告诉我"好了"，我重新抓取。
+
+**English copy:**
+
+> Scrape failed. Please confirm these 4 things (all in **{browser}**):
+>
+> ① **Is the MonsterGet extension installed?**
+>    → Install it at https://monsterget.com/install
+>
+> ② **Are you logged in to [monsterget.com](https://monsterget.com) in the browser that has the extension?**
+>    → Open https://monsterget.com and log in
+>
+> ③ **Are you logged in to [tiktok.com](https://tiktok.com) in the same browser and able to open it normally?**
+>    → Open https://www.tiktok.com to confirm
+>
+> ④ **Is the task page open in that extension-installed browser? (Not Safari / the system default browser.)**
+>    → If not, copy the URL into **{browser}** and open it there
+>
+> Tell me "done" once all 4 are confirmed, and I'll retry the scrape.
 
 Wait for the user to respond, then retry the scrape from Step 2.
 
@@ -511,7 +554,7 @@ Key rules:
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, or browser launch failed | Run the 3-point user checklist (Step 3) |
+| `not_found` / `timeout` | Extension missing, not logged in, or browser launch failed | Run the failure checklist (Step 3) |
 | `platform_reachable: false` / curl returns nothing | Platform not reachable | Confirm backend running (local) or site is up (production) |
 | page shows "please log in" | Not logged into [monsterget.com](https://monsterget.com) | Log in at [monsterget.com](https://monsterget.com), retry |
 | `already_downloaded` | Already fetched once | Run the scrape again (new taskId) |
@@ -565,8 +608,12 @@ The limit counts **running tasks**, not open windows:
 | Hashtag search | `/tiktok-tag` | `query` | 30 | 300 |
 | Creator videos | `/tiktok-user-videos` | `username` | 50 | 300 |
 | Creator profile | `/tiktok-profile` | `username` | 1 | 1 |
-| Video comments | `/tiktok-comments` | `value` (video URL) | 50 | 200 |
+| Video comments | `/tiktok-comments` | `value` (video URL) | 50 | 500 |
 | Video detail | `/tiktok-video-detail` | `value` / `values` (video URL(s)) | 20 | 50 |
+| TikTok Shop product list | `/tiktok-shop-search` | `value` (shop list URL) | 200 | 1000 |
+| TikTok Shop product detail | `/tiktok-shop-product` | `value` / `values` (PDP URL(s)) | 1 | 50 URLs |
+| TikTok Shop store detail | `/tiktok-shop-store` | `value` / `values` (store URL(s)) | 1 | 50 URLs |
+| TikTok Shop store products | `/tiktok-shop-store-products` | `value` / `values` (store URL(s)) | 200 | 1000 |
 
 ### Value-first onboarding (中文)
 
@@ -627,7 +674,7 @@ The limit counts **running tasks**, not open windows:
 ### Failure checklist (中文)
 
 ```
-抓取失败了，请确认以下 3 项（都在 {浏览器} 里）：
+抓取失败了，请确认以下 4 项（都在 {浏览器} 里）：
 
 ① 安装了 MonsterGet 扩展吗？
    → 打开 https://monsterget.com/install 安装
@@ -637,6 +684,9 @@ The limit counts **running tasks**, not open windows:
 
 ③ 在同一个浏览器登录了 [tiktok.com](https://tiktok.com) 且能正常访问吗？
    → 打开 https://www.tiktok.com 确认
+
+④ 页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）
+   → 如果不是，把地址复制到 {浏览器} 里重新打开
 
 全部确认后告诉我"好了"，我重新抓取。
 ```

@@ -2,8 +2,16 @@
 
 ## Unreleased
 
+### Fixed
+
+- macOS collectors: `lib.sh` now probes `~/Applications` for Edge/Chrome (in addition to `/Applications`) and `open_url` no longer falls back to bare `open "$url"` (which opened the task URL in Safari / the system default browser, where no extension exists to claim the task). If the binary path is missing, `open -a` asks LaunchServices for the chosen browser by name instead.
+- macOS stock `bash` 3.2 crash: `open_url` no longer expands an empty array under `set -u` (removed the `profile_args` array in tiktok/x `lib.sh`), so `bash run-scrape.sh` works with `/bin/bash` on macOS.
+- Collector failure checklists (all 5 collectors + `docs/zh/faq.md`): now ask the user to confirm the task page opened in the extension-installed browser window, not the system default browser.
+
 ### Added
 
+- TikTok Shop collector coverage synced from the getall scraper catalog: 4 new Agent API types in `tiktok-collector` — `tiktok_shop_search` (商品列表：搜索/分类/首页/活动/优惠券页, 1–1000, default 200), `tiktok_shop_product` (商品详情, 1 per URL, batch ≤50), `tiktok_shop_store` (店铺详情, 1 per URL, batch ≤50), `tiktok_shop_store_products` (店铺商品列表, 1–1000 per store, default 200, batch ≤50). `tiktok_comments` count max raised 200 → 500. Catalog fingerprint `45737`, total 26 Agent API scrapers (TikTok 11 types). `tiktok_shop_reviews` stays devOnly and is not advertised.
+- English parity docs: new `docs/en/faq.md` (full English FAQ mirroring `docs/zh/faq.md`, linked from `docs/README.md` and `docs/en/getting-started.md`), and an English failure-checklist copy block (4 items; 3 for app-reviews) in each collector `SKILL.md`, matching the Chinese copy.
 - Capability-first onboarding: every menu option now shows **what it can produce** before asking for input, then 3–4 copyable example sentences, then exactly one question. New `docs/zh/capabilities.md` lists all 22 collection types per platform (input → output → count range) straight from the live catalog, and each collector's `AGENTS.md` carries its own 平台 capability table so the agent can answer "你们能抓什么" at any time.
 - `docs/zh/install-flow.md` 首页新增「一张图看懂」总览：安装 → 首页菜单 → 小样计划 → 单输入 → 即时配置 → Quick 小样 → 交付 → A/B/C，含未开放能力的拦截分支与「首页」回路；并标出用户全程只需要做 3 次决定。原先的 6 张细节图保留为展开版。
 - Home-menu fallback: `scripts/menu.sh` prints a compact 5-option menu (with the contact card) when `ONBOARDING.md` cannot be found, so 首页 never returns an error. `ONBOARDING.md` and the client block written by `--client` both tell the agent to restate the five options rather than say "menu not found". `selftest.sh` asserts the fallback exits 0, keeps all five labels and both contact links, and that its labels still match the full menu (39 checks).

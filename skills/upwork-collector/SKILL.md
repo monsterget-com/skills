@@ -207,19 +207,33 @@ Output:
 
 ### 3. On failure — user checklist
 
-> 抓取失败了，请确认以下 3 项（都在 **{浏览器}** 里）：
+> 抓取失败了，请确认以下 4 项（都在 **{浏览器}** 里）：
 >
 > ① 安装了 MonsterGet 扩展吗？→ https://monsterget.com/install
 > ② 登录了 monsterget.com 吗？→ https://monsterget.com
 > ③ 登录了 upwork.com 且能正常访问吗？→ https://www.upwork.com
 >
+> ④ **页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）**
+>    → 如果不是，把地址复制到 **{浏览器}** 里重新打开
+>
 > 全部确认后告诉我"好了"，我重新抓取。
+
+**English copy:**
+
+> Scrape failed. Please confirm these 4 things (all in **{browser}**):
+>
+> ① Is the MonsterGet extension installed? → https://monsterget.com/install
+> ② Are you logged in to monsterget.com? → https://monsterget.com
+> ③ Are you logged in to upwork.com and able to open it normally? → https://www.upwork.com
+> ④ Is the task page open in that extension-installed browser? (Not Safari / the system default browser.) If not, copy the URL into **{browser}** and open it there
+>
+> Tell me "done" once all four are confirmed, and I'll retry the scrape.
 
 ## Error handling
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, page closed, or queued | 3-point checklist |
+| `not_found` / `timeout` | Extension missing, not logged in, page closed, or queued | failure checklist |
 | `platform_reachable: false` | Platform unreachable | Confirm site/backend |
 | `invalid_param` (platform) | URL is not an upwork.com search link | Ask the user for a valid Upwork search URL |
 | `already_downloaded` | CSV tombstoned | Run again |

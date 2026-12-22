@@ -193,7 +193,11 @@ fewer than 50 comments (audience signal only).
 | `tiktok_search_user` | 300 | 30 | |
 | `tiktok_user_videos` | 300 | 50 | |
 | `tiktok_tag` | 300 | 30 | |
-| `tiktok_comments` | 200 | 50 | per video; replies optional |
+| `tiktok_comments` | 500 | 50 | per video; replies optional |
+| `tiktok_shop_search` | 1000 | 200 | one input URL (search/category/home/deals/coupon) |
+| `tiktok_shop_product` | 1/URL | 1 | batch up to 50 product URLs |
+| `tiktok_shop_store` | 1/URL | 1 | batch up to 50 store URLs |
+| `tiktok_shop_store_products` | 1000/store | 200 | batch up to 50 store URLs; count is per store |
 | `x_search_timeline` | 100 | 50 | per query |
 | `x_tweet_comments` | 1,000 | 200 | per tweet |
 | `app_store_reviews` | 10,000 | 500 | per country |

@@ -363,9 +363,9 @@ The choice persists across sessions, so ask at most once per machine. Never re-a
 
 ### 3. On failure — user checklist
 
-If the scrape fails (status `not_found`, `timeout`, or the browser never opened), **do not re-run the script** — instead, prompt the user to check the three conditions:
+If the scrape fails (status `not_found`, `timeout`, or the browser never opened), **do not re-run the script** — instead, prompt the user to check the four conditions:
 
-> 抓取失败了，请确认以下 3 项（都在 **{browser}** 里）：
+> 抓取失败了，请确认以下 4 项（都在 **{browser}** 里）：
 >
 > ① **安装了 MonsterGet 扩展吗？**
 >    → 打开 https://monsterget.com/install 安装
@@ -376,7 +376,28 @@ If the scrape fails (status `not_found`, `timeout`, or the browser never opened)
 > ③ **在同一个浏览器登录了 [linkedin.com](https://www.linkedin.com) 且能正常访问吗？**
 >    → 打开 https://www.linkedin.com 确认
 >
+> ④ **页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）**
+>    → 如果不是，把地址复制到 **{browser}** 里重新打开
+>
 > 全部确认后告诉我"好了"，我重新抓取。
+
+**English copy:**
+
+> Scrape failed. Please confirm these 4 things (all in **{browser}**):
+>
+> ① **Is the MonsterGet extension installed?**
+>    → Install it at https://monsterget.com/install
+>
+> ② **Are you logged in to [monsterget.com](https://monsterget.com) in the browser that has the extension?**
+>    → Open https://monsterget.com and log in
+>
+> ③ **Are you logged in to [linkedin.com](https://www.linkedin.com) in the same browser and able to open it normally?**
+>    → Open https://www.linkedin.com to confirm
+>
+> ④ **Is the task page open in that extension-installed browser? (Not Safari / the system default browser.)**
+>    → If not, copy the URL into **{browser}** and open it there
+>
+> Tell me "done" once all 4 are confirmed, and I'll retry the scrape.
 
 Wait for the user to respond, then retry the scrape from Step 2.
 
@@ -464,7 +485,7 @@ Key rules:
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, or browser launch failed | Run the 3-point user checklist (Step 3) |
+| `not_found` / `timeout` | Extension missing, not logged in, or browser launch failed | Run the failure checklist (Step 3) |
 | `platform_reachable: false` / curl returns nothing | Platform not reachable | Confirm backend running (local) or site is up (production) |
 | page shows "please log in" | Not logged into [monsterget.com](https://monsterget.com) | Log in at [monsterget.com](https://monsterget.com), retry |
 | `already_downloaded` | Already fetched once | Run the scrape again (new taskId) |

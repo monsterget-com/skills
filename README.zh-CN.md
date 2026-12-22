@@ -114,14 +114,14 @@ AI 负责全部编排：
 
 | Skill | 功能 | 类型数 |
 |-------|------|--------|
-| [🎵 tiktok-collector](skills/tiktok-collector/SKILL.md) | 视频搜索、达人挖掘、标签、达人视频/资料、视频评论与详情 | 7 |
+| [🎵 tiktok-collector](skills/tiktok-collector/SKILL.md) | 视频搜索、达人挖掘、标签、达人视频/资料、视频评论与详情、TikTok Shop 商品列表/商品详情/店铺详情/店铺商品列表 | 11 |
 | [🐦 x-collector](skills/x-collector/SKILL.md) | 搜索信息流、搜索用户、账号资料、用户推文、推文详情/评论、首页信息流 | 7 |
 | [💼 linkedin-collector](skills/linkedin-collector/SKILL.md) | LinkedIn 档案头部 + About、相似用户推荐、批量拉取、岗位搜索、用户搜索、岗位详情 | 5 |
 | [💼 upwork-collector](skills/upwork-collector/SKILL.md) | Upwork 岗位搜索，支持指定 URL、页数与 autoAll | 1 |
 | [⭐ app-reviews-collector](skills/app-reviews-collector/SKILL.md) | iOS App Store + Android Google Play 评论，多国家/多语言 | 2 |
 | [📊 app-reviews-analyst](skills/app-reviews-analyst/SKILL.md) | 评论 CSV → 评分/主题/趋势指标 + 单文件 HTML 报告（Python 3.10+） | CSV → 报告 |
 
-**共 22 个爬虫**，统一走 Agent API（`scrapers_api` v4；目录版本是内容指纹，自动更新，当前 `68990`；扩展 **1.8.0+**，App Store / Google Play 评论需 **1.12.0+**）。
+**共 26 个爬虫**，统一走 Agent API（`scrapers_api` v4；目录版本是内容指纹，自动更新，当前 `45737`；扩展 **1.8.0+**，App Store / Google Play 评论需 **1.12.0+**，TikTok Shop 采集建议用最新版扩展）。
 
 ### 🧠 业务与分析 Skill
 

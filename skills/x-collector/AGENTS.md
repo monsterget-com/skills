@@ -148,7 +148,7 @@ Output on success:
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, or tab closed | 3-point manual checklist |
+| `not_found` / `timeout` | Extension missing, not logged in, tab closed, or URL opened in the wrong browser (Safari/system default) | Failure checklist (SKILL.md Step 3) |
 | `platform_reachable: false` | monsterget.com unreachable | Ask user to check the URL |
 | `browser did not start` | Launch failed | Ask user to open the URL manually |
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |

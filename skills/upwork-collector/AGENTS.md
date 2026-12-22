@@ -128,7 +128,7 @@ Output:
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, or tab closed | 3-point manual checklist |
+| `not_found` / `timeout` | Extension missing, not logged in, tab closed, or URL opened in the wrong browser (Safari/system default) | Failure checklist (SKILL.md Step 3) |
 | `invalid_param` | Not an upwork.com search URL | Ask for a valid search URL |
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `429 too_many_concurrent_scrapes` | Free tier has 1 slot | Wait; page auto-retries |

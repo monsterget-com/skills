@@ -41,6 +41,7 @@ closest to the user's **decision**, not the data source.
 | User intent | Primary skill |
 |---|---|
 | 用户抱怨 / 差评 / 产品需求 / 评论分析 / VOC / voice of customer / churn reasons | `voc-miner` |
+| TikTok Shop 商品 / 店铺数据 / 选品素材 / 竞品商品价格 | `tiktok-collector`（数据采集；选品报告 recipe 未开放） |
 | 达人 / 网红 / 合作 / 带货 / 背调 / influencer vetting / creator sourcing | `creator-due-diligence` 🚧 |
 | 竞品 / 对标 / 内容策略 / 爆款 / competitor content / outlier | `competitor-teardown` 🚧 |
 | 垂类什么在起量 / 爆款解码 / 钩子拆解 / what is working on TikTok / hook teardown | `tiktok-trend-decoder` |

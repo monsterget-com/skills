@@ -273,8 +273,8 @@ user anything.
 |----------|---------|--------|
 | `ready` | CSV downloaded — `file`, `dir`, `rowCount`, `empty` | Show preview + path |
 | `ready` + `empty:true` | Task completed with 0 rows | Tell the user no data was returned |
-| `not_found` | Page never created the task (not loaded / extension not ready / still queued) | Run the 3-point checklist |
-| `timeout` | Not ready within the poll window | Run the 3-point checklist |
+| `not_found` | Page never created the task (not loaded / extension not ready / still queued) | Run the failure checklist |
+| `timeout` | Not ready within the poll window | Run the failure checklist |
 | `already_downloaded` | CSV tombstoned | Run again (new taskId) |
 
 #### Where CSVs are saved
@@ -295,7 +295,7 @@ bash "$SCRIPTS/set-download-dir.sh" "D:/x-data"     # custom
 If the scrape fails (`not_found`, `timeout`, browser never opened), do not
 blindly re-run. Ask the user to check, in the chosen browser:
 
-> 抓取失败了，请确认以下 3 项（都在 **{浏览器}** 里）：
+> 抓取失败了，请确认以下 4 项（都在 **{浏览器}** 里）：
 >
 > ① **安装了 MonsterGet 扩展吗？**
 >    → 打开 https://monsterget.com/install 安装
@@ -306,13 +306,34 @@ blindly re-run. Ask the user to check, in the chosen browser:
 > ③ **登录了 x.com 且能正常访问吗？**
 >    → 打开 https://x.com 确认
 >
+> ④ **页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）**
+>    → 如果不是，把地址复制到 **{浏览器}** 里重新打开
+>
 > 全部确认后告诉我"好了"，我重新抓取。
+
+**English copy:**
+
+> Scrape failed. Please confirm these 4 things (all in **{browser}**):
+>
+> ① **Is the MonsterGet extension installed?**
+>    → Install it at https://monsterget.com/install
+>
+> ② **Are you logged in to [monsterget.com](https://monsterget.com)?**
+>    → Open https://monsterget.com and log in
+>
+> ③ **Are you logged in to [x.com](https://x.com) and able to open it normally?**
+>    → Open https://x.com to confirm
+>
+> ④ **Is the task page open in that extension-installed browser? (Not Safari / the system default browser.)**
+>    → If not, copy the URL into **{browser}** and open it there
+>
+> Tell me "done" once all 4 are confirmed, and I'll retry the scrape.
 
 ## Error handling
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged in, page closed, or still queued | 3-point checklist |
+| `not_found` / `timeout` | Extension missing, not logged in, page closed, or still queued | failure checklist |
 | `platform_reachable: false` / curl empty | Platform unreachable | Confirm site/backend is up |
 | `already_downloaded` | CSV already fetched | Run again (new taskId) |
 | `409 not_ready` | Data not ready | Keep polling |
@@ -374,7 +395,7 @@ the task is ready.
 ### Failure checklist
 
 ```
-抓取失败了，请确认以下 3 项（都在 {浏览器} 里）：
+抓取失败了，请确认以下 4 项（都在 {浏览器} 里）：
 
 ① 安装了 MonsterGet 扩展吗？
    → 打开 https://monsterget.com/install 安装
@@ -384,6 +405,9 @@ the task is ready.
 
 ③ 登录了 x.com 且能正常访问吗？
    → 打开 https://x.com 确认
+
+④ 页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）
+   → 如果不是，把地址复制到 {浏览器} 里重新打开
 
 全部确认后告诉我"好了"，我重新抓取。
 ```

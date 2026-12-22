@@ -8,7 +8,7 @@ scraping, no proxies, no Python packages.
 
 | Path | Skill | Coverage |
 |------|-------|----------|
-| [skills/tiktok-collector/](skills/tiktok-collector/) | TikTok video/creator/hashtag/profile/comments/detail | 7 types |
+| [skills/tiktok-collector/](skills/tiktok-collector/) | TikTok video/creator/hashtag/profile/comments/detail + TikTok Shop product/store data | 11 types |
 | [skills/x-collector/](skills/x-collector/) | X search/profiles/user tweets/tweet detail/comments/home feed | 7 types |
 | [skills/linkedin-collector/](skills/linkedin-collector/) | LinkedIn profile, similar-people recommendations, job search, people search, job detail | 5 types |
 | [skills/upwork-collector/](skills/upwork-collector/) | Upwork job search (single/multi-page, auto-all) | 1 type |
@@ -17,8 +17,8 @@ scraping, no proxies, no Python packages.
 | [skills/tiktok-trend-decoder/](skills/tiktok-trend-decoder/) | TikTok niche decode: videos + comments → strategy brief with hook formulas, 2 variants, 1 pitfall (Python 3.10+) | CSV → brief |
 | [skills/media-text-extractor/](skills/media-text-extractor/) | Local images + videos → text: OCR, speech-to-text, burned-in captions, merged with timestamps (Python 3.10+) | file → text |
 
-Together they cover the 22 scrapers exposed by the platform Agent API
-(`scrapers_api` v4; the catalog version is a content fingerprint, currently `68990`; extension **1.8.0+**, **1.12.0+** for app-store reviews).
+Together they cover the 26 scrapers exposed by the platform Agent API
+(`scrapers_api` v4; the catalog version is a content fingerprint, currently `45737`; extension **1.8.0+**, **1.12.0+** for app-store reviews; newer for TikTok Shop scrapers).
 
 `app-reviews-analyst` is the first **analysis** skill. It turns collector CSVs into
 an HTML report and `metrics.json` for downstream content skills. It requires
@@ -89,7 +89,7 @@ in `.git/info/exclude` (machine-local, never committed).
 | `local/` | internal plans, research, dev harnesses (`local/scripts/run_agent_matrix.py`) |
 | `skills/*/tests/` | local-only test suites, excluded via `.git/info/exclude`; not installed |
 | `runs/`, `skills/*/runs/` | generated analysis output (CSV/JSON/HTML are user data, not repo content) |
-| `clawhub-upload/`, `agent/`, `.agents/`, `.claude/`, `skills-lock.json` | local install/upload artifacts |
+| `agent/`, `.agents/`, `.claude/`, `skills-lock.json` | local install/upload artifacts |
 | `skills/viral-probe/` | unpublished — no `SKILL.md` yet, so it cannot be installed |
 
 Keep in the repo: `README.md` (all languages), `docs/` (incl. `docs/zh/capabilities.md`), `CATALOG.md`,
@@ -151,7 +151,7 @@ cheap. A bare run installs the **5 collectors only**; nothing else is copied:
 
 ```bash
 bash scripts/install.sh                    # collectors (default) — ~390 KB
-bash scripts/install.sh --all              # every shipped skill — ~825 KB
+bash scripts/install.sh --all              # every shipped skill — ~848 KB
 bash scripts/install.sh --tier business    # one tier (repeatable)
 bash scripts/install.sh --skill voc-miner  # one skill (repeatable)
 bash scripts/install.sh --list             # tiers, real sizes, runtime deps

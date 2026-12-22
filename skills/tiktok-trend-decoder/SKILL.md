@@ -119,8 +119,9 @@ user's language:
 > tiktok.com (must be logged in) for: {request}. Please keep the scraper window
 > partially visible — a fully occluded window stalls loading.
 
-Then let the user confirm the three conditions (extension installed,
-monsterget.com login, TikTok login, same browser). **Never run detection
+Then let the user confirm the conditions (extension installed,
+monsterget.com login, TikTok login, same browser, and the task page opens in
+that browser — not Safari / the system default). **Never run detection
 scripts.** Then run `e2e.py`. In fixture mode, skip this gate.
 
 The orchestrator:

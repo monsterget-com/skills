@@ -175,17 +175,18 @@ Rules:
 
 #### Beat 2 — that platform's shapes (show only the chosen one)
 
-**TikTok（7 类）**
+**TikTok（11 类）**
 
 ```text
-TikTok 能抓这 7 类：视频搜索、达人搜索、标签内容、账号全部视频、账号主页资料、
-视频评论、视频详情。
+TikTok 能抓这 11 类：视频搜索、达人搜索、标签内容、账号全部视频、账号主页资料、
+视频评论、视频详情、TikTok Shop 商品列表、商品详情、店铺详情、店铺商品列表。
 
 抄一句就能开始：
 - 抓 air fryer 的视频 50 条
 - 抓 @xxx 这个账号最近发的视频
 - 抓 #espresso 最近的内容
 - 这条视频的评论都抓一下：<视频链接>
+- 看看这个 TikTok Shop 商品/店铺的数据：<链接>
 ```
 
 **X（7 类）**

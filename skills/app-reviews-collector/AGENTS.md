@@ -145,7 +145,7 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `not_found` / `timeout` | Extension missing, not logged into monsterget.com, or the tab was closed | Run the 2-point manual checklist (SKILL.md Step 3) |
+| `not_found` / `timeout` | Extension missing, not logged into monsterget.com, the tab was closed, or the URL opened in the wrong browser (Safari/system default) | Run the failure checklist (SKILL.md Step 3) |
 | `platform_reachable: false` | monsterget.com unreachable | Ask user to check the URL manually |
 | `browser did not start` | Launch command failed | Ask user to open the URL manually in the extension browser |
 | Not ready within the poll window | Extension missing / not logged in / tab closed / still queued | Keep the tab open until `ready`; for large runs raise `MONSTERGET_POLL_TIMEOUT` |

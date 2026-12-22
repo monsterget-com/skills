@@ -61,6 +61,12 @@ Talk about the **decision** and the **subject**, not the scraper.
 > Look at @theordinary's last 100 videos. Give me the CSV, rank the top 10 by engagement,
 > and tell me 3 content angles I can reuse.
 
+**TikTok Shop products / stores (collection ready):**
+
+> Scrape this TikTok Shop product and the store's on-sale product list: <link>.
+> Give me CSV with price, sales, rating and discount.
+> (Product reviews are not available yet; a dedicated product-selection report is still planned.)
+
 **Upwork (business skill available):**
 
 > I'm a React frontend dev at $60/hour, remote only. Find Upwork jobs from the last 14 days,
@@ -118,10 +124,10 @@ Before any extra scrape, the AI should tell you: what, how many rows, how long, 
 
 | Symptom | Check |
 |---|---|
-| Browser does not open | Is the extension installed in the browser you told the AI? |
-| Stuck / `not_found` | Logged in to monsterget.com? Target site? Window visible? |
+| Browser does not open | Is the extension installed in the browser you told the AI? Did the page open in that browser (not Safari / the system default browser)? |
+| Stuck / `not_found` | Logged in to monsterget.com? Target site? Window visible? Did the page open in the extension-installed browser, not the system default? |
 | 0 rows | Is the URL/keyword correct? Try a broader query. |
 | No report | Python 3.10+? CSV columns? Sample below the minimum? |
 | Partial data | Coverage says what is missing; do not treat it as the full picture. |
 
-Full FAQ (zh): [常见问题](../zh/faq.md).
+Full FAQ: [English](faq.md) · [中文](../zh/faq.md).

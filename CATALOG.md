@@ -31,11 +31,11 @@ items it analyzed, from which sources, in which date range, and why that is enou
 
 ### 一次性装整层（`scripts/install.sh`）
 
-整个仓可安装内容只有 **≈825 KB**，所以"整层安装"是合理选项，不必逐个装：
+整个仓可安装内容只有 **≈848 KB**，所以"整层安装"是合理选项，不必逐个装：
 
 ```bash
 bash scripts/install.sh              # 仅 collector 层（默认）— ~390 KB
-bash scripts/install.sh --all        # 全部 15 个 skill — ~825 KB
+bash scripts/install.sh --all        # 全部 15 个 skill — ~848 KB
 bash scripts/install.sh --tier business --tier analysis
 bash scripts/install.sh --list       # 看每层内容和真实体积
 ```
@@ -54,13 +54,13 @@ bash scripts/install.sh --list       # 看每层内容和真实体积
 
 | Skill | Platform | Types | 安装 |
 |---|---|---:|---|
-| `tiktok-collector` | TikTok | 7 | “Install tiktok-collector from monsterget-com/skills” |
+| `tiktok-collector` | TikTok（含 TikTok Shop） | 11 | “Install tiktok-collector from monsterget-com/skills” |
 | `x-collector` | X/Twitter | 7 | “Install x-collector from monsterget-com/skills” |
 | `linkedin-collector` | LinkedIn | 5 | “Install linkedin-collector from monsterget-com/skills” |
 | `upwork-collector` | Upwork | 1 | “Install upwork-collector from monsterget-com/skills” |
 | `app-reviews-collector` | App Store + Google Play | 2 | “Install app-reviews-collector from monsterget-com/skills” |
 
-> 合计 **22 个 Agent API 爬虫**（catalog fingerprint `68990`）。站点另有 4 个 Instagram 爬虫未暴露给 Agent API；LinkedIn 公司员工、档案批量仍是 devOnly。
+> 合计 **26 个 Agent API 爬虫**（catalog fingerprint `45737`）。其中 TikTok 11 个：原 7 个 + TikTok Shop 4 个（商品列表 `tiktok_shop_search`、商品详情 `tiktok_shop_product`、店铺详情 `tiktok_shop_store`、店铺商品列表 `tiktok_shop_store_products`）；`tiktok_comments` 单次上限已升至 500。站点另有 4 个 Instagram 爬虫未暴露给 Agent API；TikTok Shop 商品评论、LinkedIn 公司员工、档案批量仍是 devOnly。
 >
 > Collectors 只负责取数，不做业务分析。它们共用 `run-scrape.sh` 协议和 `~/.monsterget/state.json`。
 
@@ -105,6 +105,7 @@ bash scripts/install.sh --list       # 看每层内容和真实体积
 | 写钩子 / 前 3 秒 / hook / 开头没人看 | `mg-hook-scripter` |
 | 一周计划 / 这周发什么 / 排期 | `mg-content-planner` |
 | 文案 / caption / hashtag / 发布设置 | `mg-caption-writer` |
+| TikTok Shop 商品 / 店铺 / 选品 / 商品详情 / 店铺商品 | `tiktok-collector` |
 | 图片转文字 / 截图 OCR / 视频转文字稿 / 提取画面字幕 | `media-text-extractor` |
 | 达人 / 网红 / 合作 / 带货 / 背调 | `creator-due-diligence` 🚧 第二批 |
 | 竞品 / 对标 / 内容策略 / 爆款 | `competitor-teardown` 🚧 第二批 |
@@ -148,8 +149,8 @@ npx skills add monsterget-com/skills --skill mg-caption-writer
 
 ## 7. 版本
 
-- catalog fingerprint: `68990`（22 个 Agent API 爬虫）
-- extension: `1.8.0+`（TikTok/X/LinkedIn/Upwork）；App Store 评论 `1.12.0+`
+- catalog fingerprint: `45737`（26 个 Agent API 爬虫）
+- extension: `1.8.0+`（TikTok/X/LinkedIn/Upwork）；App Store 评论 `1.12.0+`；TikTok Shop 商品/店铺采集建议使用最新版扩展（1.14.5+）
 - Business / analysis skills: `v2.0.0+` / `analyst 1.0.0+`
 
 ## 8. License

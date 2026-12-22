@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
-  "skill": "1.2.3",
-  "scrapers_api": "68990",
+  "version": "1.2.4",
+  "skill": "1.2.4",
+  "scrapers_api": "45737",
   "extension_recommended": "1.8.0",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.2.3: 对齐声明式 Agent 目录（当前 fingerprint 19144，22 个爬虫）；LinkedIn 5 个类型含岗位详情。"
+  "changelog": "v1.2.4: macOS 修复 — 支持安装在 ~/Applications 的 Edge/Chrome；不再回退到系统默认浏览器（Safari）打开任务页；失败清单新增「页面是否开在装了扩展的浏览器里」确认项。"
 }

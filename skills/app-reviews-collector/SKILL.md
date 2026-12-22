@@ -321,7 +321,7 @@ The choice persists across sessions, so ask at most once per machine. Never re-a
 
 If the scrape fails (status `not_found`, `timeout`, or the browser never opened), **do not re-run the script** — instead, prompt the user to check the conditions:
 
-> 抓取失败了，请确认以下 2 项（都在 **{browser}** 里）：
+> 抓取失败了，请确认以下 3 项（都在 **{browser}** 里）：
 >
 > ① **安装了 MonsterGet 扩展吗？**
 >    → 打开 https://monsterget.com/install 安装
@@ -329,7 +329,25 @@ If the scrape fails (status `not_found`, `timeout`, or the browser never opened)
 > ② **在安装了扩展的那个浏览器登录了 [monsterget.com](https://monsterget.com) 吗？**
 >    → 打开 https://monsterget.com 登录
 >
+> ③ **页面是开在装了扩展的那个浏览器里吗？（不是 Safari / 系统默认浏览器）**
+>    → 如果不是，把地址复制到 **{browser}** 里重新打开
+>
 > 另外请确认能正常打开 **{apps.apple.com / play.google.com}**。全部确认后告诉我"好了"，我重新抓取。
+
+**English copy:**
+
+> Scrape failed. Please confirm these 3 things (all in **{browser}**):
+>
+> ① **Is the MonsterGet extension installed?**
+>    → Install it at https://monsterget.com/install
+>
+> ② **Are you logged in to [monsterget.com](https://monsterget.com) in the browser that has the extension?**
+>    → Open https://monsterget.com and log in
+>
+> ③ **Is the task page open in that extension-installed browser? (Not Safari / the system default browser.)**
+>    → If not, copy the URL into **{browser}** and open it there
+>
+> Also confirm **{apps.apple.com / play.google.com}** opens normally. Tell me "done" once confirmed, and I'll retry the scrape.
 
 Wait for the user to respond, then retry the scrape from Step 2.
 

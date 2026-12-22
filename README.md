@@ -117,7 +117,7 @@ After that, **every scrape is instant.** No more setup. Ever.
 
 | Skill | What it does | Types |
 |-------|--------------|-------|
-| [🎵 tiktok-collector](skills/tiktok-collector/SKILL.md) | Video search, creator discovery, hashtags, creator videos/profiles, video comments and details | 7 |
+| [🎵 tiktok-collector](skills/tiktok-collector/SKILL.md) | Video search, creator discovery, hashtags, creator videos/profiles, video comments and details, TikTok Shop product lists/products/stores/store products | 11 |
 | [🐦 x-collector](skills/x-collector/SKILL.md) | Search feeds, user search, profiles, user tweets, tweet details, tweet comments, home feed | 7 |
 | [💼 linkedin-collector](skills/linkedin-collector/SKILL.md) | Profile header + About, similar-people recommendations, batch pulls, job search, people search, job detail | 5 |
 | [💼 upwork-collector](skills/upwork-collector/SKILL.md) | Job search by URL, one/many pages, auto-all | 1 |
@@ -126,7 +126,7 @@ After that, **every scrape is instant.** No more setup. Ever.
 | [🔥 tiktok-trend-decoder](skills/tiktok-trend-decoder/SKILL.md) | TikTok videos + comments CSV → strategy brief: follower-normalized outliers, hook formulas, 2 filmable variants, 1 pitfall (Python 3.10+) | CSV → brief |
 | [🖼️ media-text-extractor](skills/media-text-extractor/SKILL.md) | Local images + videos → text: OCR, speech-to-text, and burned-in captions, merged with timestamps (Python 3.10+) | file → text |
 
-**22 scrapers total**, all through the same Agent API (`scrapers_api` v4; the catalog version is a content fingerprint that auto-updates — currently `68990`; extension **1.8.0+**, **1.12.0+** for App Store / Google Play reviews). More platforms will be added as the platform exposes
+**26 scrapers total**, all through the same Agent API (`scrapers_api` v4; the catalog version is a content fingerprint that auto-updates — currently `45737`; extension **1.8.0+**, **1.12.0+** for App Store / Google Play reviews; latest extension for TikTok Shop scrapers). More platforms will be added as the platform exposes
 them to the Agent API.
 
 ### 🧠 Business & Analysis Skills
@@ -205,12 +205,12 @@ Because the runtime lives in one shared location (`~/.monsterget/skills/`), **ev
 
 ### Or install a whole tier in one command
 
-Total shippable content is **≈825 KB**, so "install everything" is a real option:
+Total shippable content is **≈848 KB**, so "install everything" is a real option:
 
 ```bash
 git clone https://github.com/monsterget-com/skills && cd skills
 bash scripts/install.sh              # collectors only (default) — ~390 KB
-bash scripts/install.sh --all        # all 15 skills — ~825 KB
+bash scripts/install.sh --all        # all 15 skills — ~848 KB
 bash scripts/install.sh --list       # what each tier contains
 ```
 

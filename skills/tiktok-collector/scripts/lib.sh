@@ -103,13 +103,22 @@ _browser_conf() {
         "$HOME/AppData/Local/Google/Chrome/User Data" \
         "/c/Program Files/Google/Chrome/Application/chrome.exe" "chrome" ;;
     macos:edge)
+      # Edge/Chrome can also be installed per-user in ~/Applications (no admin
+      # rights). Probe both; empty means "not found" (open_url still tries
+      # `open -a` via LaunchServices before giving up).
+      local app="/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
+      [ -f "$app" ] || app="$HOME/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
+      [ -f "$app" ] || app=""
       printf '%s|%s|%s' \
         "$HOME/Library/Application Support/Microsoft Edge" \
-        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" "Microsoft Edge" ;;
+        "$app" "Microsoft Edge" ;;
     macos:chrome)
+      local app="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      [ -f "$app" ] || app="$HOME/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      [ -f "$app" ] || app=""
       printf '%s|%s|%s' \
         "$HOME/Library/Application Support/Google/Chrome" \
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "Google Chrome" ;;
+        "$app" "Google Chrome" ;;
     linux:edge)
       printf '%s|%s|%s' \
         "$HOME/.config/microsoft-edge" "" "microsoft-edge" ;;
@@ -239,27 +248,30 @@ _focus_browser() {
 # or a URL meant for the extension browser ends up in the wrong one.
 open_url() {
   local url="$1" opened=1
-  local -a profile_args=()
-  if [ -n "${MONSTERGET_PROFILE:-}" ]; then profile_args=("--profile-directory=$MONSTERGET_PROFILE"); fi
+  # ONE optional flag as a scalar, not an array: under `set -u`, bash 3.2 (the
+  # /bin/bash macOS ships) raises "unbound variable" when an empty array is
+  # expanded as "${arr[@]}".
+  local profile_arg=""
+  [ -n "${MONSTERGET_PROFILE:-}" ] && profile_arg="--profile-directory=$MONSTERGET_PROFILE"
   case "$(detect_os)" in
     windows)
       if [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ]; then
         if [ -n "${MONSTERGET_BROWSER_ARGS:-}" ]; then
           # 本地测试覆盖：新 profile 的浏览器会常驻，必须后台启动，不能等它退出
           # shellcheck disable=SC2086
-          "$BROWSER_FULLPATH" $MONSTERGET_BROWSER_ARGS "${profile_args[@]}" "$url" >/dev/null 2>&1 &
+          "$BROWSER_FULLPATH" $MONSTERGET_BROWSER_ARGS ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1 &
           opened=0
         else
-          "$BROWSER_FULLPATH" "${profile_args[@]}" "$url" >/dev/null 2>&1 && opened=0
+          "$BROWSER_FULLPATH" ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1 && opened=0
         fi
       fi
       if [ "$opened" != 0 ] && [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1; then
         if [ -n "${MONSTERGET_BROWSER_ARGS:-}" ]; then
           # shellcheck disable=SC2086
-          "$BROWSER_EXE" $MONSTERGET_BROWSER_ARGS "${profile_args[@]}" "$url" >/dev/null 2>&1 &
+          "$BROWSER_EXE" $MONSTERGET_BROWSER_ARGS ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1 &
           opened=0
         else
-          "$BROWSER_EXE" "${profile_args[@]}" "$url" >/dev/null 2>&1 && opened=0
+          "$BROWSER_EXE" ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1 && opened=0
         fi
       fi
       if [ "$opened" != 0 ] && command -v cmd >/dev/null 2>&1; then
@@ -269,12 +281,23 @@ open_url() {
       return "$opened"
       ;;
     macos)
-      [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ] && "$BROWSER_FULLPATH" "${profile_args[@]}" "$url" >/dev/null 2>&1 && return 0
-      open "$url" >/dev/null 2>&1 && return 0
+      if [ -n "$BROWSER_FULLPATH" ] && [ -f "$BROWSER_FULLPATH" ] && \
+         "$BROWSER_FULLPATH" ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1; then
+        return 0
+      fi
+      # Never fall back to bare `open "$url"` — that opens the system default
+      # browser (Safari), which has no MonsterGet extension, so the task is never
+      # claimed. Ask LaunchServices for the chosen browser by name instead.
+      local app=""
+      case "$BROWSER" in
+        edge)   app="Microsoft Edge" ;;
+        chrome) app="Google Chrome" ;;
+      esac
+      [ -n "$app" ] && open -a "$app" "$url" >/dev/null 2>&1 && return 0
       return 1
       ;;
     linux)
-      [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1 && "$BROWSER_EXE" "${profile_args[@]}" "$url" >/dev/null 2>&1 && return 0
+      [ -n "$BROWSER_EXE" ] && command -v "$BROWSER_EXE" >/dev/null 2>&1 && "$BROWSER_EXE" ${profile_arg:+"$profile_arg"} "$url" >/dev/null 2>&1 && return 0
       command -v xdg-open >/dev/null 2>&1 && xdg-open "$url" >/dev/null 2>&1 && return 0
       return 1
       ;;

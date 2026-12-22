@@ -68,7 +68,7 @@
 
 > 竞品最近在跟哪些达人合作？给我一份名单和他们的近期数据。
 
-**注意**：Instagram 采集器目前只在站点，不在 Agent API；TikTok 达人分析可用。
+**注意**：TikTok Shop 商品列表（搜索/分类/首页/活动/优惠券）、商品详情（最多 50 条批量）、店铺详情/店铺商品列表（最多 50 个店铺批量）已可通过 `tiktok-collector` 采集；专用选品报告 recipe 仍在规划中。TikTok Shop 商品评论暂未开放（devOnly 调试中），Instagram 暂不可用。
 
 ---
 
@@ -165,8 +165,8 @@
 
 ## 能力边界（先看再问）
 
-- 支持：TikTok、X、LinkedIn（档案/岗位/人员）、Upwork、App Store、Google Play，共 22 个 Agent API 爬虫。
-- 暂不支持：Instagram（站点有、Agent API 未暴露）、YouTube/Reddit/Threads、广告库、视频字幕、受众人口属性。
+- 支持：TikTok（含 TikTok Shop 商品/店铺数据，共 11 类）、X、LinkedIn（档案/岗位/人员）、Upwork、App Store、Google Play，共 26 个 Agent API 爬虫。
+- 暂不支持：Instagram（站点有、Agent API 未暴露）、TikTok Shop 商品评论（devOnly 调试中）、YouTube/Reddit/Threads、广告库、视频字幕、受众人口属性。
 - 所有数据来自公开页面；不碰私信、不碰私密账号、不做批量骚扰。
 - 采集使用你自己的账号，批量采集可能违反平台 ToS，账号风险由你承担。
 
