@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+### Known limitations
+
+- **Agent buffer row cap:** the Agent buffer currently rejects requests above 1,000 cumulative rows per task (or 4 MB per POST), so large review counts / batch products must be split under 1,000 rows per Agent task (see per-collector row-cap notes; website exports have no such buffer cap).
+- `app-reviews-collector`: `stars` option removed from Agent-facing scaffolds/docs (it is not wired into the Agent API task options for App Store / Google Play — parameter ignored; existing backend behaviour unchanged); filter locally by `评分` after download.
+
 ### Fixed
 
+- **Agent CSV fields (2026-12-26, platform-side):** Agent CSV delivery now runs the page-side normalizer for `tiktok_shop_store`, `tiktok_shop_product`, `tiktok_shop_search`, `tiktok_shop_store_products`, `app_store_reviews`, `google_play_reviews`, and `upwork_search_jobs`. `tiktok_shop_store` popup contact fields (`phone`/`email`/`address`/`businessName`, plus `shopUrl`) are merged per origin child task at buffer ingest (requires the updated extension); App Store `已编辑` is `是`/`否`, Google Play dates are ISO strings, filters/dedupe/sort/cap apply, and Upwork `jobUrl` is absolute with cleaned prefixes and alias columns. Collector docs updated to state that Agent CSV now matches the website result table (row-cap note remains).
 - macOS collectors: `lib.sh` now probes `~/Applications` for Edge/Chrome (in addition to `/Applications`) and `open_url` no longer falls back to bare `open "$url"` (which opened the task URL in Safari / the system default browser, where no extension exists to claim the task). If the binary path is missing, `open -a` asks LaunchServices for the chosen browser by name instead.
 - macOS stock `bash` 3.2 crash: `open_url` no longer expands an empty array under `set -u` (removed the `profile_args` array in tiktok/x `lib.sh`), so `bash run-scrape.sh` works with `/bin/bash` on macOS.
 - Collector failure checklists (all 5 collectors + `docs/zh/faq.md`): now ask the user to confirm the task page opened in the extension-installed browser window, not the system default browser.

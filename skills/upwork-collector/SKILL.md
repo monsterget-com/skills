@@ -242,6 +242,9 @@ Output:
 
 ## Gotchas
 
+> **Agent CSV fields (updated 2026-12-26):** Agent CSV delivery now applies the same normalizer as the website result table — `jobUrl` is absolute, `Est. time:` / `Proposals:` prefixes are stripped, and alias columns (`displayName`, `summary`, `desc`, `id`) are present.
+> - **Row cap:** the Agent buffer currently rejects more than **1,000 cumulative rows per task** (and >4 MB per POST). Keep `pages × per_page ≤ 1,000` per Agent run (e.g. 20 pages × 50 or 100 pages × 10) or split into multiple runs; longer runs require the website export.
+
 - **Upwork login is required.** If the page shows a login wall, no jobs are
   returned.
 - **Page URL must be an Upwork search page**, not a job detail page.

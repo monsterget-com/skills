@@ -1,8 +1,8 @@
 {
-  "version": "1.0.8",
-  "skill": "1.0.8",
+  "version": "1.0.9",
+  "skill": "1.0.9",
   "scrapers_api": "45737",
   "extension_recommended": "1.14.5",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.0.8: macOS 修复 — 支持安装在 ~/Applications 的 Edge/Chrome；不再回退到系统默认浏览器（Safari）打开任务页；兼容 macOS 自带 bash 3.2（修复 set -u 空数组崩溃）；失败清单新增「页面是否开在装了扩展的浏览器里」确认项。"
+  "changelog": "v1.0.9: 补充 Agent buffer 行数上限说明（2026-12-26）：单任务累计超过 1,000 行（或单次 POST >4 MB）会被拒绝，x_tweet_comments 批量需保持 tweets × comments ≤ 1,000 或拆批。"
 }

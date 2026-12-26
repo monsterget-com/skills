@@ -413,6 +413,9 @@ bash "$SCRIPTS/run-scrape.sh" /tiktok-shop-store-products values "https://shop.t
 - 商品详情支持 DOM 提取标题/价格/规格/多图/描述；店铺/店铺商品走 API 响应，需要 **最新版扩展** 和已登录 TikTok Shop 的浏览器会话。
 - TikTok Shop 商品评论（`tiktok_shop_reviews`）目前 **devOnly 未开放**，不要向用户承诺可抓评论。
 
+> **Agent CSV fields (updated 2026-12-26):** Agent CSV delivery now applies the same normalization as the website result table — including `tiktok_shop_store` contact fields (`phone`, `email`, `address`, `businessName`, `shopUrl`) and normalized product fields for the other three TikTok Shop types (store contact fields need the updated extension). Check the actual CSV header as usual.
+> - **Row cap:** the Agent buffer currently rejects more than **1,000 cumulative rows per task** (and >4 MB per POST). For `tiktok_shop_store_products` batches keep `stores × count ≤ 1,000` per Agent run (e.g. 5 stores × 200) or split the stores across runs; larger outputs require the website export. The same cap applies to any batch whose total rows exceed 1,000.
+
 #### 用户要“下载视频 / 封面 / 音频”时
 
 `tiktok_video_detail` 支持把原始文件下载到**用户自己的浏览器下载目录**（不是 CSV，也不是 AI 的服务器）：

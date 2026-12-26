@@ -1,8 +1,8 @@
 {
-  "version": "1.6.0",
-  "skill": "1.6.0",
+  "version": "1.6.1",
+  "skill": "1.6.1",
   "scrapers_api": "45737",
   "extension_recommended": "1.14.5",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.6.0: 新增 TikTok Shop 4 个采集器（tiktok_shop_search 商品列表、tiktok_shop_product 商品详情、tiktok_shop_store 店铺详情、tiktok_shop_store_products 店铺商品列表）；tiktok_comments 单次上限 200→500；目录指纹更新为 45737。含 v1.5.5 macOS 修复（~/Applications 探测、不回退 Safari、bash 3.2 兼容）。"
+  "changelog": "v1.6.1: 2026-12-26 Agent CSV 字段修复同步 — TikTok Shop 4 类恢复页面同款归一化（店铺详情含 phone/email/address/businessName 等，需更新扩展）；文档补充 Agent buffer 1,000 行上限说明。"
 }

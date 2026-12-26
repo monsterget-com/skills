@@ -92,7 +92,7 @@ Every command below is written as `bash "$SCRIPTS/<name>.sh"`.
 |--------|------|--------------|
 | `update-skill.sh` | Session start — auto-update check | Compares local skill version against GitHub, auto-downloads updates. Also outputs `scrapers_api` for version tracking |
 | `choose-browser.sh <edge\|chrome>` | Installation — user picks a browser | Saves the browser preference (`browser_pref`) to state |
-| `run-scrape.sh <pagePath> <param> <value> [count] [key=value ...]` | Every scrape | End-to-end: taskId → open browser → verify process → poll → download CSV. Extra `key=value` args carry countries/languages/stars/sort/delay |
+| `run-scrape.sh <pagePath> <param> <value> [count] [key=value ...]` | Every scrape | End-to-end: taskId → open browser → verify process → poll → download CSV. Extra `key=value` args carry countries/languages/since/sort/delay/... |
 | `set-download-dir.sh [<dir>]` | First scrape (ask once) | Choose where CSVs are saved. No arg = OS default Downloads dir |
 
 > **🚫 Never run `detect-browser.sh`, `check-login.sh`, or `preflight.sh`** — these are archived reference only (they are not shipped in this skill). The user guarantees all conditions manually.
@@ -171,7 +171,7 @@ Each scraper contains all the info needed to build the scrape URL:
 | `param` | `value` | Use as `<param>` in `run-scrape.sh` |
 | `input` | `{kind, batch, maxBatch}` | `url` — a product URL or an app id/package |
 | `count` | `{min,max,default,scope}` | Count range; scope is **per country / per language** |
-| `options` | `{countries, stars, sort, ...}` | Extra `key=value` args for `run-scrape.sh` |
+| `options` | `{countries, sort, text_only, ...}` | Extra `key=value` args for `run-scrape.sh` |
 | `usage` | `/app-store-reviews?...` | URL template for reference |
 
 **Rules:**
@@ -187,10 +187,12 @@ Each scraper contains all the info needed to build the scrape URL:
 
 | Type | pagePath | Param | Count | Options |
 |------|----------|-------|-------|---------|
-| `app_store_reviews` | `/app-store-reviews` | `value` (App URL/ID) | per country, default 500, max 10000 | `countries`, `stars`, `since`, `sort`, `text_only`, `include_replies`, `delay_ms` |
-| `google_play_reviews` | `/google-play-reviews` | `value` (URL/package) | per language, default 500, max 5000 | `languages`, `stars`, `sort`, `text_only`, `include_replies`, `delay_ms` |
+| `app_store_reviews` | `/app-store-reviews` | `value` (App URL/ID) | per country, default 500, max 10000 | `countries`, `since`, `sort`, `text_only`, `include_replies`, `delay_ms`, `rss_fallback` |
+| `google_play_reviews` | `/google-play-reviews` | `value` (URL/package) | per language, default 500, max 5000 | `languages`, `sort`, `text_only`, `include_replies`, `delay_ms` |
 
 **Count is per country / per language, not the total.** `countries=cn,jp` + `count=500` means up to 1000 reviews (500 per country). Same for `languages=zh-CN,en` + `count=500` → up to 1000.
+
+> ⚠️ `stars` filtering is not wired in the Agent API task options for either app-review type (the parameter is ignored). Filter locally by `评分` after download if needed.
 
 ## The flow
 
@@ -261,11 +263,11 @@ Examples:
 # App Store: one country, newest reviews
 bash "$SCRIPTS/run-scrape.sh" /app-store-reviews value "https://apps.apple.com/cn/app/id741292507" 500 countries=cn
 
-# App Store: two countries, 1-2 star reviews, date cutoff
-bash "$SCRIPTS/run-scrape.sh" /app-store-reviews value "https://apps.apple.com/us/app/id284882215" 200 countries=us,gb stars=1,2 since=2026-01-01
+# App Store: two countries, date cutoff, newest reviews
+bash "$SCRIPTS/run-scrape.sh" /app-store-reviews value "https://apps.apple.com/us/app/id284882215" 200 countries=us,gb since=2026-01-01
 
-# Google Play: two languages, 5-star only, most helpful first
-bash "$SCRIPTS/run-scrape.sh" /google-play-reviews value "com.xingin.xhs" 300 languages=zh-CN,en stars=5 sort=helpful
+# Google Play: two languages, most helpful first
+bash "$SCRIPTS/run-scrape.sh" /google-play-reviews value "com.xingin.xhs" 300 languages=zh-CN,en sort=helpful
 # → {"status":"ready","taskId":"...","file":"com.xingin.xhs-300-...-monsterget.com.csv","rowCount":287,"empty":false,"url":"..."}
 ```
 
@@ -298,6 +300,10 @@ Columns are localized to the page language, matching the platform UI:
 
 - App Store: `平台, 评论ID, 评分, 标题, 正文, 用户, 时间, 国家, 已编辑, 开发者回复`
 - Google Play: `平台, 评论ID, 评分, 正文, 用户, 时间, 语言, 点赞数, 版本, 开发者回复, 回复时间`
+
+> **Agent CSV fields (updated 2026-12-26):** Agent CSV delivery now applies the same review normalizer as the website result table — App Store `已编辑` is `是`/`否`, `since` / `text_only` / `include_replies` and dedupe/sort/cap are applied, and Google Play `时间` / `回复时间` are ISO date strings.
+> - `stars` filtering is still not wired in the Agent API options for either type (`stars=1,2` is ignored) — filter by `评分` locally after download.
+> - **Row cap:** the Agent buffer currently rejects more than **1,000 cumulative rows per task** (and >4 MB per POST). Keep `count × countries` / `count × languages` ≤ 1,000 per Agent run or split into multiple runs (e.g. 500 rows × one country/language at a time); larger outputs require the website export.
 
 #### Where CSVs are saved
 
@@ -357,7 +363,7 @@ Wait for the user to respond, then retry the scrape from Step 2.
 |--------|------|---------|---------|
 | `countries` | comma list | country from the App Store URL, else `us` | App Store country storefronts, max 10 (e.g. `cn,jp,us`) |
 | `languages` | comma list | `zh-CN,en` | Google Play review languages, max 10 (e.g. `en,zh-CN,ja`) |
-| `stars` | comma list | all | Star filter `1..5` (e.g. `1,2` = negative reviews) |
+| `stars` | — | — | **Not supported in Agent API tasks** (parameter ignored); filter by `评分` locally after download |
 | `since` | `YYYY-MM-DD` | empty | App Store only — stop at this date (works with `sort=recent`) |
 | `sort` | enum | App Store `recent`, Google Play `newest` | App Store: `recent`/`helpful`; Google Play: `newest`/`helpful` |
 | `text_only` | `0`/`1` | `1` | Keep only reviews that contain text |

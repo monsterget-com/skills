@@ -126,6 +126,8 @@ bash ~/.monsterget/skills/linkedin-collector/scripts/run-scrape.sh <pagePath> <p
 - `linkedin_search_people`: `count` = results per page (default/max 10); `pages` 1–50. Optional `geo_urn` / `industry` numeric IDs.
 - `linkedin_job_detail`: batch — pass `values=url1,url2` (not `value`); `count` is per job URL (1).
 
+> ⚠️ **Row cap (Agent buffer):** Agent CSV rejects more than **1,000 cumulative rows per task** (or >4 MB per POST). Keep `linkedin_search_jobs` runs within `pages × 25 ≤ 1,000` (≤40 pages) and `linkedin_search_people` within `pages × 10 ≤ 1,000` per Agent run, or split into multiple runs; larger outputs need the website export.
+
 The script generates the taskId, opens the browser (fire-and-forget), verifies the process started, polls until ready (default 20 minutes; set `MONSTERGET_POLL_TIMEOUT=1800` for large batches), and downloads with HTTP/file verification. It never waits for the user.
 
 Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":N,"empty":false,"url":"..."}`

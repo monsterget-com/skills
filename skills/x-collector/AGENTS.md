@@ -114,6 +114,8 @@ Counts: search 1–100 default 50; user tweets 1–100 default 50; comments 1–
 default 200; profile/tweet detail 1 per item. Batch max: profile 50, tweet
 detail 20, comments 10.
 
+> ⚠️ **Row cap (Agent buffer):** Agent CSV rejects more than **1,000 cumulative rows per task** (or >4 MB per POST). For `x_tweet_comments` keep `tweets × comments ≤ 1,000` per run (e.g. 5 tweets × 200 comments) or split across runs; larger batches need the website export.
+
 Batch examples:
 
 ```bash

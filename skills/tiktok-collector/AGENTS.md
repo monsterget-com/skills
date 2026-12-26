@@ -151,6 +151,9 @@ Comments support `include_replies=0|1`, `max_replies=N`; video detail supports
 `export_video=0|1`, `export_cover=0|1`, `export_audio=0|1`.
 TikTok Shop inputs must be `shop.tiktok.com` URLs of the matching kind (`/pdp/` for product, `/store/` for store/store-products, list URL for search). TikTok Shop 商品评论 is devOnly and not available.
 
+> **Agent CSV (updated 2026-12-26):** Agent CSV applies the same normalization as the website result table, including `tiktok_shop_store` contact fields (`phone`/`email`/`address`/`businessName`, `shopUrl`) and normalized derived columns for the other three Shop types (store contact fields need the updated extension). Still check the CSV header as usual.
+> ⚠️ Agent buffer caps cumulative rows at **1,000 per task** (4 MB per POST) — keep `stores × count ≤ 1,000` per `tiktok_shop_store_products` run or split.
+
 The script generates the taskId, opens the browser (fire-and-forget), verifies the process started, polls until ready (default 20 minutes; set `MONSTERGET_POLL_TIMEOUT=1800` for long batches), and downloads with HTTP/file verification. It never waits for the user.
 
 Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":N,"empty":false,"url":"..."}`
@@ -195,5 +198,7 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 | TikTok Shop 商品详情链接（可一次 50 条） | 商品详情：标题、价格、配送、评分、评价数、销量、颜色、尺码、规格、店铺、品牌、类目、多图、描述 | 每条 1 条 |
 | TikTok Shop 店铺链接（可一次 50 个） | 店铺详情：粉丝数、销量、视频数、在售商品数、评价数、评分、公开电话/邮箱/地址/经营主体、简介 | 每个 1 条 |
 | TikTok Shop 店铺链接（可一次 50 个） | 店铺商品列表：商品、价格/折扣、评分、评价数、销量、标签、链接 | 每店 1–1000（默认 200） |
+
+> Agent CSV 自 2026-12-26 起与网页版结果表使用同一套归一化：TikTok Shop 店铺详情含电话/邮箱/地址/经营主体（需更新扩展），商品列表/商品详情/店铺商品列表含全部派生列。另：Agent buffer 单任务累计超过 1,000 行（或单次 POST >4 MB）会被拒绝，大批量请拆分为多次运行（如 `stores × count ≤ 1,000`）。
 
 先给这张表，再给 3–4 条可抄的句子，最后只问 1 个输入。不要一上来就问关键词。

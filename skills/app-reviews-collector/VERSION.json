@@ -1,8 +1,8 @@
 {
-  "version": "1.0.3",
-  "skill": "1.0.3",
+  "version": "1.0.4",
+  "skill": "1.0.4",
   "scrapers_api": "45737",
   "extension_recommended": "1.12.0",
   "extension_install_url": "https://monsterget.com/install",
-  "changelog": "v1.0.3: macOS 修复 — 支持安装在 ~/Applications 的 Edge/Chrome；不再回退到系统默认浏览器（Safari）打开任务页；失败清单新增「页面是否开在装了扩展的浏览器里」确认项。"
+  "changelog": "v1.0.4: 2026-12-26 Agent CSV 字段修复同步 — App Store/Google Play 评论交付已归一化（日期 ISO、已编辑 是/否、筛选/去重/截断生效）；文档明确 stars 暂不支持 Agent 任务（本地按评分筛选）并补充 1,000 行 buffer 上限。"
 }

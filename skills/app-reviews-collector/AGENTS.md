@@ -89,7 +89,7 @@ Each script prints one JSON object to stdout and exits 0 on success / 1 on failu
 |--------|---------|
 | `update-skill.sh` | Session start — auto-update check. Compare local version against GitHub, auto-download updates. |
 | `choose-browser.sh <edge\|chrome>` | Save the user's browser choice (manual — no verification, saves whatever the user says). |
-| `run-scrape.sh <pagePath> <param> <value> [count] [key=value ...]` | Full scrape: generate taskId, open browser, verify process, poll, download CSV. Options carry countries/languages/stars/sort. |
+| `run-scrape.sh <pagePath> <param> <value> [count] [key=value ...]` | Full scrape: generate taskId, open browser, verify process, poll, download CSV. Options carry countries/languages/since/sort/text_only/include_replies/delay_ms/... |
 | `set-download-dir.sh [<dir>]` | Choose where scraped CSVs are saved (persists in state). No arg = system Downloads. Ask the user once per machine. |
 
 > **🚫 Never run archived detection scripts** (`detect-browser.sh`, `check-login.sh`, `preflight.sh`). They are not shipped in this skill; the user guarantees all conditions manually.
@@ -119,13 +119,16 @@ bash ~/.monsterget/skills/app-reviews-collector/scripts/run-scrape.sh <pagePath>
 |--------|---------|---------|
 | `countries` | URL country / `us` | App Store storefronts, comma list, max 10 |
 | `languages` | `zh-CN,en` | Google Play languages, comma list, max 10 |
-| `stars` | all | Star filter `1..5`, comma list (e.g. `1,2`) |
+| `stars` | — | **Not supported in Agent API tasks** (ignored); filter by `评分` locally after download |
 | `since` | empty | App Store only, `YYYY-MM-DD` |
 | `sort` | `recent` / `newest` | App Store `recent`/`helpful`; Play `newest`/`helpful` |
 | `text_only` | `1` | Keep only reviews with text |
 | `include_replies` | `1` | Keep developer replies |
 | `delay_ms` | `600` | API request delay (200–3000) |
 | `rss_fallback` | `1` | App Store only — RSS fallback when the review API is empty |
+
+> **Agent CSV (updated 2026-12-26):** Agent CSV now applies the same review normalizer as the website result table — App Store `已编辑` is `是`/`否`, Google Play `时间` / `回复时间` are ISO date strings, and `since` / `text_only` / `include_replies` / dedupe / sort / per-country/per-language caps are applied. `stars` is still ignored by Agent tasks — filter by `评分` locally after download.
+> ⚠️ **Row cap:** Agent buffer caps cumulative rows at **1,000 per task** (4 MB per POST) — keep `count × countries/languages ≤ 1,000` per Agent run or split.
 
 The script generates the taskId, opens the browser (fire-and-forget), verifies the process started, polls until ready (default 20 minutes; set `MONSTERGET_POLL_TIMEOUT=3600` for large multi-country/language runs), and downloads with HTTP/file verification. It never waits for the user.
 
@@ -159,5 +162,7 @@ Output on success: `{"status":"ready","taskId":"...","file":"...csv","rowCount":
 |---|---|---:|
 | App Store 链接 + 国家（`us,cn,jp`） | 评论：评分、标题、正文、版本、日期、开发者回复 | 最多 10,000（默认 500） |
 | Google Play 链接 + 语言（`en,zh-CN`） | 评论：评分、正文、版本、有用票、日期、开发者回复 | 最多 5,000（默认 500） |
+
+> Agent CSV（2026-12-26 起）与网页版结果表一致：Google Play 日期为 ISO 字符串、App Store `已编辑` 为 `是/否`，筛选与去重/截断已应用。`stars` 参数不生效，可按 `评分` 本地筛选。Agent buffer 单任务累计超过 1,000 行（或单次 POST >4 MB）会被拒绝，大批量请拆分运行。
 
 应用商店评论是公开数据，不需要登录商店。先给这张表，再给可抄的句子，最后只问 1 个输入。

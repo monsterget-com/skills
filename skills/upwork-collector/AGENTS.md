@@ -111,6 +111,9 @@ Output:
 {"status":"ready","taskId":"...","file":"...csv","dir":"...","rowCount":20,"empty":false,"url":"..."}
 ```
 
+> **Agent CSV (updated 2026-12-26):** Agent CSV now applies the same normalizer as the website result table — `jobUrl` is absolute, `duration` / `postedTime` prefixes are stripped, and alias columns (`displayName`, `summary`, `desc`, `id`) are present.
+> ⚠️ **Row cap:** Agent buffer caps cumulative rows at **1,000 per task** (4 MB per POST) — keep `pages × per_page ≤ 1,000` per Agent run or split.
+
 ## Behavior rules for the agent
 
 - Build a valid Upwork search URL from the user's request (`q=` keyword,
@@ -139,5 +142,7 @@ Output:
 | 你给什么 | 拿到什么 | 一次能抓 |
 |---|---|---:|
 | 搜索链接 + 页码（`pages=0` 翻到底） | 岗位列表：标题、预算、技能、发布时间、链接 | 每页 1–50（默认 10） |
+
+> Agent CSV（2026-12-26 起）已归一化：`jobUrl` 绝对路径、`Est. time:`/`Proposals:` 前缀已清理、`displayName`/`summary`/`desc`/`id` 别名列已生成。Agent buffer 单任务累计超过 1,000 行（或单次 POST >4 MB）会被拒绝，长任务请拆分运行。
 
 只有岗位搜索这一类。需求筛选、proposal 草稿属于 `freelance-lead-radar`，不要在这里承诺。

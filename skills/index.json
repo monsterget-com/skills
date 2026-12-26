@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-26",
   "runtime": "~/.monsterget/skills/<skill>",
   "docs_dest": "~/.monsterget/",
   "docs": [

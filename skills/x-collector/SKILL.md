@@ -359,6 +359,7 @@ the task is ready.
   If fields are empty, the most common cause is not being logged in.
 - **Batch comments are heavier**: each tweet opens its own detail page; keep the
   batch small (≤10) and expect longer runtimes.
+- **Row cap (Agent buffer, platform-side):** more than **1,000 cumulative rows per task** (or >4 MB per POST) is rejected. For `x_tweet_comments` keep `tweets × comments ≤ 1,000` per Agent run (e.g. 5 tweets × 200 comments) or split into separate runs; larger outputs require the website export.
 - **The page auto-start branch is additive**: manual X scraping still uses the
   original page buttons and APIs.
 

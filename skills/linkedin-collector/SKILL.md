@@ -515,6 +515,7 @@ The limit counts **running tasks**, not open windows:
 - **The pre-task reminder (Step 1) exists because the user opted out of auto-detection.** It is the user's only signal that the browser is about to open. Never skip it.
 - **Never run `detect-browser.sh`, `check-login.sh`, or `preflight.sh`.** They exist in the scripts directory but are deliberately unused — the AI must never call them.
 - **LinkedIn profile scraping needs the user logged into LinkedIn** in the extension browser — the extension opens the profile page in that session. If the scrape returns empty fields, the most common cause is the user not being logged in.
+- **Row cap (Agent buffer, platform-side):** more than **1,000 cumulative rows per task** (or >4 MB per POST) is rejected. Keep search runs within `pages × 25 ≤ 1,000` (jobs, ≤40 pages) or `pages × 10 ≤ 1,000` (people) per Agent run, or split into multiple runs; larger outputs require the website export. (This only affects Agent CSV; the page result table has no such cap.)
 
 ## Sources
 
